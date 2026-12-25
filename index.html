@@ -50,6 +50,9 @@
   #painel .vagas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:8px} #painel .vagas li{display:flex;align-items:center;gap:10px;background:#33263a;border-left:0;min-height:52px;padding:0 10px 0 0} #painel .vagas b{align-self:stretch;display:grid;place-items:center;width:50px;background:var(--c);color:#1b1420;font:22px Impact,'Arial Black',sans-serif} #painel .vagas .nm{font-weight:700;overflow-wrap:anywhere} #painel .vagas small{flex:1;color:#cbbfd0} #painel .vago b{opacity:.35} #painel .vago .nm{color:#a99cae;font-weight:400}
   #painel summary{cursor:pointer;padding:8px 0;font-weight:600} #painel .modo button{padding:12px}
   #painel .espera{text-align:center;padding:26px 0;font-size:20px} #painel .roda{width:44px;height:44px;margin:auto;border:6px solid #51445a;border-top-color:#ffd23c;border-radius:50%;animation:gira 1s linear infinite} @keyframes gira{to{transform:rotate(1turn)}} @media(prefers-reduced-motion:reduce){#painel .roda{animation-duration:4s}}
+  #painel.lado{margin:12px 12px 12px auto;width:min(560px,52vw);max-height:calc(100vh - 24px);bottom:auto} @media(orientation:portrait){#painel.lado{margin:auto 12px 12px;width:auto;top:auto;bottom:0;max-height:calc(100vh - 56.25vw - 24px)} body.pele canvas{align-self:start}}
+  #painel .peles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px} #painel .peles button{padding:0 0 7px;overflow:hidden} #painel .amostra{display:block;height:26px;margin-bottom:6px}
+  #painel .cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px} #painel .cores label{display:flex;gap:9px;align-items:center} #painel input[type=color]{width:46px;height:36px;padding:2px;flex:none;cursor:pointer} #painel .pinta{width:176px;height:176px;touch-action:none;cursor:crosshair;border:3px solid #1b1420;image-rendering:pixelated}
   #painel .espadas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px} #painel .espadas button{display:flex;flex-direction:column;gap:3px;text-align:left;border-top:7px solid var(--c);line-height:1.3;font-weight:400} #painel .espadas b{font:19px Impact,'Arial Black',sans-serif} #painel .espadas small{font-size:13px;font-weight:600}
   #painel .pod small{display:block;font-weight:400;font-size:12px;opacity:.8} .bt[hidden]{display:none}
   #painel table{border-collapse:collapse;width:100%;margin:8px 0} #painel td,#painel th{text-align:left;padding:3px 8px 3px 0} #painel td button{padding:3px 11px;min-width:80px}
@@ -643,7 +646,7 @@ const FUSAO = {
 const supremoDe = p => p.arma ? FUSAO : PODERES[p.kit[p.slot]];
 
 /* ============================ JOGADORES ============================ */
-function novoJogador(i) { const vs = J.modo === 'versus', arma = J.armas[i] || 0, kit = arma ? [arma, arma, arma, arma] : J.kits[i].slice(), cpu = J.n > 1 && i > 0 && ehCPU(i), forca = vs ? .95 * (arma ? PODERES[arma].esp.vs : 1) : (cpu ? FORCA_ALIADO : .85) * (arma ? ESPADA_FORCA : 1); return { h: true, i, arma, kit, slot: 0, cpu, nome: 'NINA ' + (i + 1), aura: PODERES[kit[0]].aura, forcaBase: forca, forca, vidaMax: VIDA_JOGADOR, r: .45, alt: 1.9, en: 0, combo: 0, comboT: 0, seq: 0, seqT: 0, pose: POSE.guarda.slice(), fase: 0, ...inicio(i) }; }
+function novoJogador(i) { const vs = J.modo === 'versus', arma = J.armas[i] || 0, kit = arma ? [arma, arma, arma, arma] : J.kits[i].slice(), cpu = J.n > 1 && i > 0 && ehCPU(i), forca = vs ? .95 * (arma ? PODERES[arma].esp.vs : 1) : (cpu ? FORCA_ALIADO : .85) * (arma ? ESPADA_FORCA : 1); return { h: true, i, arma, kit, skin: NET.jogo ? J.skins[i] || PRONTAS[i] : skinDe(i), slot: 0, cpu, nome: 'NINA ' + (i + 1), aura: PODERES[kit[0]].aura, forcaBase: forca, forca, vidaMax: VIDA_JOGADOR, r: .45, alt: 1.9, en: 0, combo: 0, comboT: 0, seq: 0, seqT: 0, pose: POSE.guarda.slice(), fase: 0, ...inicio(i) }; }
 function inicio(i) { const a = J.n === 1 ? 0 : i / J.n * TAU + Math.PI / 2, d = J.n === 1 ? 0 : J.modo === 'versus' ? 5 : 2; return { x: -Math.cos(a) * d, y: 0, z: Math.sin(a) * d, vx: 0, vy: 0, vz: 0, yaw: J.modo === 'versus' ? Math.atan2(Math.cos(a), -Math.sin(a)) : 0, vida: VIDA_JOGADOR, est: 'livre', et: 0, comboN: 0, fila: false, acertou: false, inv: 1, dashCd: 0, escudo: 0, branco: 0, poseFixa: null, gelo: 0, frio: false, plana: 0, hist: [], cds: [[0], [0], [0], [0]], buf: '', bufT: 0, elo: 0, eloT: 0, ultimo: -1, usados: [], salvo: 0, dur: 0, giro: 0, qd: 58 }; }
 /* ELO: poderes diferentes em sequência aumentam a força */
 function elo(p) {
@@ -778,20 +781,20 @@ function morteCarcoma(e, dt) { e.vx = e.vz = 0; J.treme = Math.max(J.treme, .1 +
 function membro(m, x, y, z, a1, a2, L, r1, r2, c1, c2, rz = 0) { const p = N(m, x, y, z, -a1, 0, rz), q = N(p, 0, -L, 0, -(a2 - a1)); D(M.esf, N(p, 0, 0, 0, 0, 0, 0, r1 * 1.08), c1); D(M.cil, N(p, 0, -L / 2, 0, 0, 0, 0, r1, L, r1), c1); D(M.esf, N(q, 0, 0, 0, 0, 0, 0, r2 * 1.06), c2); D(M.cil, N(q, 0, -L / 2, 0, 0, 0, 0, r2, L, r2), c2); return N(q, 0, -L, 0); }
 /* cópia: { x, y, z, yaw, pose } para rastros e reflexos */
 function nina(p, o = p, exp = '') {
-  const v = VISUAL[p.i], q = o.pose, b = Math.sin(J.t * 6 + p.i), R = N(I, o.x, o.y, o.z, 0, o.yaw), Q = N(R, 0, .94 - q[9], 0), T = N(Q, 0, 0, 0, q[0], o.giro || 0), L = q[0], arma = p.arma || 0, luva = '#ffd9a0';
-  for (const [s, i] of [[1, 5], [-1, 7]]) { const f = membro(Q, s * .12, 0, 0, q[i], q[i + 1], .41, .105, .09, v.calca, v.calca); const pe = N(f, 0, 0, 0, q[i + 1] * .75); D(M.esf, N(pe, 0, -.02, .07, 0, 0, 0, .105, .09, .19), luva); D(M.cubo, N(pe, 0, -.085, .06, 0, 0, 0, .19, .05, .34), '#5b3a2a'); }
-  D(M.torso, N(T, 0, .3, 0, 0, 0, 0, .27, .6, .2), v.roupa); D(M.cubo, N(T, 0, .3, .165, -.08, 0, 0, .15, .5, .06), '#f7ead0', 0, 0); D(M.cil, N(T, 0, .03, 0, 0, 0, 0, .235, .08, .185), '#ffd23c');
+  const v = p.skin || PRONTAS[p.i], q = o.pose, b = Math.sin(J.t * 6 + p.i), R = N(I, o.x, o.y, o.z, 0, o.yaw), Q = N(R, 0, .94 - q[9], 0), T = N(Q, 0, 0, 0, q[0], o.giro || 0), L = q[0], arma = p.arma || 0, luva = v.luva;
+  for (const [s, i] of [[1, 5], [-1, 7]]) { const f = membro(Q, s * .12, 0, 0, q[i], q[i + 1], .41, .105, .09, v.calca, v.calca); const pe = N(f, 0, 0, 0, q[i + 1] * .75); D(M.esf, N(pe, 0, -.02, .07, 0, 0, 0, .105, .09, .19), luva); D(M.cubo, N(pe, 0, -.085, .06, 0, 0, 0, .19, .05, .34), v.sola); }
+  D(M.torso, N(T, 0, .3, 0, 0, 0, 0, .27, .6, .2), v.roupa); D(M.cubo, N(T, 0, .3, .165, -.08, 0, 0, .15, .5, .06), v.camisa, 0, 0); if (v.emb) emblema(T, v.emb); D(M.cil, N(T, 0, .03, 0, 0, 0, 0, .235, .08, .185), v.detalhe);
   for (let i = 0; i < 4; i++) { const at = p.kit && i < p.kit.length, c = at ? PODERES[p.kit[i]].aura : '#4a3d50'; D(M.esf, N(T, (i % 2 ? .15 : -.15), .43 - (i >> 1) * .17, .16, 0, 0, 0, .05, .05, .03), c, i === p.slot ? 1 : .3); }
   D(M.rosca, N(T, 0, .59, 0, .12, 0, 0, .15, .2, .14), v.cachecol); const c1 = N(T, -.08, .58, -.16, .5 + b * .1 + Math.min(.7, Math.hypot(p.vx || 0, p.vz || 0) * .09)); D(M.cubo, N(c1, 0, -.2, 0, 0, 0, .1, .15, .38, .05), v.cachecol); const c2 = N(c1, .02, -.39, 0, .25 + b * .15); D(M.cubo, N(c2, 0, -.14, 0, 0, 0, .1, .15, .28, .05), v.mecha);
   for (const [s, i] of [[1, 1], [-1, 3]]) { const m = membro(T, s * .28, .5, 0, q[i] + L, q[i + 1] + L, .29, .085, .07, v.roupa, v.pele, s * .14); D(M.esf, N(m, 0, -.03, 0, 0, 0, 0, .1), luva); if (s > 0 && arma && !p.semArma) desEspada(arma, N(m, 0, -.05, .02, Math.PI - .55, 0, 0, 1.12)); }
   /* cabeça */
   const C = N(T, 0, .9, .02, -L * .55 + (exp === 'dor' ? -.2 : 0), 0, 0, 1.08); D(M.cil, N(T, 0, .64, 0, 0, 0, 0, .07, .14, .07), v.pele, 0, 0); D(M.esf, N(C, 0, .02, 0, 0, 0, 0, .27, .275, .26), v.pele); D(M.esf, N(C, 0, -.13, .05, 0, 0, 0, .185, .15, .19), v.pele);
-  D(M.meia, N(C, 0, .03, -.02, -.3, 0, 0, .31, .32, .31), v.cabelo); D(M.esf, N(C, 0, -.04, -.12, 0, 0, 0, .29, .3, .21), v.cabelo); D(M.esf, N(C, -.23, -.2, -.05, 0, 0, -.12 + b * .03, .1, .29, .13), v.cabelo); D(M.esf, N(C, .24, -.08, -.05, 0, 0, .1, .08, .17, .12), v.cabelo); D(M.cone, N(C, .02, -.28, -.2, Math.PI + .3 + b * .04, 0, 0, .16, .32, .1), v.cabelo);
-  for (const [a, t, y] of [[-1.1, .2, .19], [-.62, .15, .25], [-.2, .12, .27], [.25, .15, .27], [.7, .14, .25], [1.15, .2, .19]]) D(M.cone, N(C, Math.sin(a) * .24, y, Math.cos(a) * .22 + .015, Math.PI - .22, a, 0, .095, t, .06), a === .25 ? v.mecha : v.cabelo, 0, a === .25 ? 1 : .6); D(M.cubo, N(C, -.2, .16, .2, 0, -.75, .5, .13, .035, .03), '#ffd23c');
+  penteado(C, v, b); if (v.acess) acessorio(C, T, v, b);
+  if (v.pent !== 4 && v.acess !== 2) {  for (const [a, t, y] of [[-1.1, .2, .19], [-.62, .15, .25], [-.2, .12, .27], [.25, .15, .27], [.7, .14, .25], [1.15, .2, .19]]) D(M.cone, N(C, Math.sin(a) * .24, y, Math.cos(a) * .22 + .015, Math.PI - .22, a, 0, .095, t, .06), a === .25 ? v.mecha : v.cabelo, 0, a === .25 ? 1 : .6); D(M.cubo, N(C, -.2, .16, .2, 0, -.75, .5, .13, .035, .03), v.detalhe); }
   for (const s of [-1, 1]) {
     if (exp === 'dor') { for (const w of [-1, 1]) D(M.cubo, N(C, s * .1, .01 + w * .02, .262, 0, s * .3, s * w * .5, .1, .018, .02), INK, 1, 0); }
     else { const E = N(C, s * .1, -.01, .232, -.05, s * .32); D(M.esf, N(E, 0, 0, 0, 0, 0, 0, .062, .078, .03), '#ffffff', 1, .5); D(M.esf, N(E, -s * .006, -.004, .013, 0, 0, 0, .042, .06, .024), v.olho, 1, 0); D(M.esf, N(E, -s * .006, -.004, .024, 0, 0, 0, .021, .036, .018), INK, 1, 0); D(M.esf, N(E, .016, .026, .036, 0, 0, 0, .014), '#ffffff', 1, 0); D(M.cubo, N(E, 0, .072, .012, 0, 0, s * -.12, .14, .022, .03), INK, 1, 0); }
-    D(M.cubo, N(C, s * .105, .115, .24, 0, s * .35, s * (exp ? .32 : .14), .11, .022, .025), v.cabelo, .3, 0);
+    D(M.cubo, N(C, s * .105, .115, .24, 0, s * .35, s * (exp ? .32 : .14), .11, .022, .025), v.pent === 4 ? v.sola : v.cabelo, .3, 0);
   }
   if (exp === 'grito') D(M.esf, N(C, 0, -.15, .222, 0, 0, 0, .055, .055, .03), '#7a1f2b', 1, .5); else D(M.cubo, N(C, .01, -.15, .24, 0, 0, .1, .075, .014, .02), '#7a3a2a', 1, 0);
 }
@@ -857,7 +860,7 @@ function desTiro(s) {
 }
 
 /* ============================ REGRAS E TELAS ============================ */
-J.quadro = 0; J.nomes = []; J.robo = false; J.conta = null;
+J.quadro = 0; J.nomes = []; J.skins = []; J.robo = false; J.conta = null;
 function mudar(t) { J.tela = t; J.tt = 0; aperto.clear(); }
 function irJogadores() { SFX.menu(); J.pausa = false; J.filme = J.corte = null; J.escuro = 0; mudar('jogadores'); }
 function irKit() { SFX.menu(); if (J.n === 1) J.tipo = 0; J.modo = J.n === 1 ? 'solo' : J.tipo ? 'versus' : 'equipe'; J.prontos = [false, false, false, false]; J.pausa = false; J.filme = J.corte = null; mudar('kit'); }
@@ -963,14 +966,15 @@ function desJogador(p) {
 function marcaGelo(e) { if (!(e.gelo > 0) || e.morto) return; if (e.frio) D(M.crist, N(I, e.x, e.y - .05, e.z, 0, .4, 0, e.r * 1.25 + .2, e.alt * 1.15, e.r * 1.25 + .2), '#8fd8ff', .7, 0, .5); else { D(M.esf, N(I, e.x, e.y + e.alt * .5, e.z, 0, 0, 0, e.r * 1.2, e.alt * .6, e.r * 1.2), '#d9f26b', 1, 0, .25); relogio(e.x, e.y + e.alt + .3, e.z, .5, 0, 1, .9); } }
 function cena3D() {
   const c = cena(); cenario(c);
-  if (J.tela === 'titulo' || J.tela === 'jogadores' || J.tela === 'kit') { const n = J.tela === 'titulo' ? 1 : J.n; for (let i = 0; i < n; i++) { const ps = POSE[J.tela === 'titulo' ? 'magia' : J.tela === 'kit' && J.prontos[i] ? 'vence' : 'guarda'].slice(), b = Math.sin(J.t * 5 + i); ps[9] += b * .025; ps[1] += b * .06; nina({ i, x: (i - (n - 1) / 2) * (J.tela === 'kit' ? 2.33 : 1.75), y: 0, z: 0, yaw: J.tela === 'titulo' ? .5 : Math.sin(J.t * .8 + i) * .15, pose: ps, kit: J.armas[i] ? [0, 1, 2, 3].map(() => J.armas[i]) : J.kits[i], arma: J.armas[i], slot: J.kits[i].indexOf(J.pods[i]) }); } return; }
+  if (J.tela === 'titulo' || J.tela === 'jogadores' || J.tela === 'kit') { const n = J.tela === 'titulo' ? 1 : J.n; for (let i = 0; i < n; i++) { const ps = POSE[J.tela === 'titulo' ? 'magia' : J.tela === 'kit' && J.prontos[i] ? 'vence' : 'guarda'].slice(), b = Math.sin(J.t * 5 + i); ps[9] += b * .025; ps[1] += b * .06; nina({ i, skin: skinDe(PAINEL === 'skins' ? SK.j : i), x: (i - (n - 1) / 2) * (J.tela === 'kit' ? 2.33 : 1.75), y: 0, z: 0, yaw: PAINEL === 'skins' ? Math.sin(J.t * .7) * 1.1 : J.tela === 'titulo' ? .5 : Math.sin(J.t * .8 + i) * .15, pose: ps, kit: J.armas[i] ? [0, 1, 2, 3].map(() => J.armas[i]) : J.kits[i], arma: J.armas[i], slot: J.kits[i].indexOf(J.pods[i]) }); } return; }
   for (const p of J.ps) { mancha(p, .6); desJogador(p); marcaGelo(p); } for (const e of J.inim) { if (!e.morto) mancha(e, e.r * 1.1); monstro(e); marcaGelo(e); } for (const f of J.fx) { J.p = f.dono; f.des(Math.min(1, f.t / f.vida)); } for (const s of J.tiros) desTiro(s);
   let np = 0; for (const q of J.part) { if (NIVEL > 1 && q.m !== 'anel' && q.m !== 'clarao' && q.m !== 'corte' && np++ % 2) continue; const k = q.t / q.vida; if (q.m === 'anel') { const r = q.tam * (1 - (1 - k) ** 3); D(M.anel, N(I, q.x, q.y, q.z, 0, 0, 0, r), q.cor, 1, 0, (1 - k) * .9); } else if (q.m === 'clarao') { const r = q.tam * (.6 + k * .6); D(M.estrela, N(I, q.x, q.y, q.z + .3, -.6, 0, q.a0, r), q.cor, 1, 1); D(M.estrela, N(I, q.x, q.y + .06, q.z + .45, -.6, 0, q.a0, r * .6), '#ffffff', 2, 0); } else if (q.m === 'corte') { const r = q.tam * (.75 + k * .3), a = (1 - k) * .95; D(M.corte, N(I, q.x, q.y, q.z, q.inc, q.yaw, 0, r), q.cor, 1.3, 0, a); D(M.corte, N(I, q.x, q.y + .03, q.z, q.inc, q.yaw, 0, r * .92), '#ffffff', 2, 0, a * .7); } else if (q.m === 'rastro') { FANTASMA = .3 * (1 - k); nina(q.p, q); FANTASMA = 0; } else { const s = q.tam * (1 - k * k); D(M[q.m], N(I, q.x, q.y, q.z, q.t * 9, q.t * 7, 0, s), q.cor, q.luz, q.a ? 0 : .4, q.a || 1); } }
 }
 const camAlvo = { x: 0, y: 9, z: 14, tx: 0, ty: 1, tz: 0, fov: .8 };
 function camera(dt) {
   const a = camAlvo; let v = 5; a.fov = .8;
-  if (J.tela === 'titulo') { const q = J.t * .12; Object.assign(a, { x: Math.sin(q) * 1.6, y: 1.5, z: 5.2, tx: .1, ty: 1.35, tz: 0, fov: .7 }); }
+  if (PAINEL === 'skins' && J.tela === 'titulo') { const pe = innerHeight > innerWidth; Object.assign(a, { x: 0, y: 1.35, z: pe ? 6.2 : 4.3, tx: pe ? 0 : 1.05, ty: pe ? .95 : 1.05, tz: 0, fov: .7 }); }
+  else if (J.tela === 'titulo') { const q = J.t * .12; Object.assign(a, { x: Math.sin(q) * 1.6, y: 1.5, z: 5.2, tx: .1, ty: 1.35, tz: 0, fov: .7 }); }
   else if (J.tela === 'jogadores') Object.assign(a, { x: 0, y: 1.7, z: 5 + J.n * .85, tx: 0, ty: .7, tz: 0, fov: .75 }); else if (J.tela === 'kit') Object.assign(a, { x: 0, y: 1.35, z: 7.6, tx: 0, ty: -.15, tz: 0, fov: .75 });
   else if (J.filme) { const t = J.filme.t, e = J.inim[0]; v = t < .1 ? 60 : 3; if (t < 1.7) Object.assign(a, { x: e.x - 3, y: 1, z: e.z + 11, tx: e.x, ty: 5, tz: e.z }); else if (t < 4) Object.assign(a, { x: e.x + Math.sin(t * .4) * 4, y: 2.4, z: e.z + 10 - (t - 1.7) * 1.3, tx: e.x, ty: 2.8, tz: e.z }); else Object.assign(a, { x: e.x, y: 1.5, z: e.z + (t < 5.1 ? 11 : 9.2), tx: e.x, ty: 2.9, tz: e.z }); }
   else if (J.corte) { const { t, p } = J.corte, q = p.yaw + .5 - t * .5; v = 14; Object.assign(a, { x: p.x + Math.sin(q) * 2.7, y: p.y + 1.6, z: p.z + Math.cos(q) * 2.7, tx: p.x + Math.cos(q) * .55, ty: p.y + 1.42, tz: p.z - Math.sin(q) * .55, fov: .62 }); }
@@ -1022,7 +1026,7 @@ function linhasVel(a, cx = W / 2, cy = H / 2) { g.globalAlpha = a; g.fillStyle =
 function moldura(a, b, cor) { g.fillStyle = 'rgba(15,8,18,.45)'; g.fillRect(-OX, 0, W + 2 * OX, H); poli([-370, 150, W + 370, 90, W + 370, 290, -370, 350], cor, 10); escrever(a, W / 2, 265, 130, '#fff', 'center', 18, .18); escrever(b, W / 2, 400, 30, '#fff', 'center', 8); }
 function tela2D() {
   g.setTransform(dpr, 0, 0, dpr, OX * dpr, 0); g.clearRect(-OX - 1, 0, W + 2 * OX + 2, H); g.globalAlpha = 1;
-  if (J.tela === 'titulo') { g.save(); g.translate(W / 2, 150); g.rotate(-.05); escrever('QUEBRA-MONSTRO', 0, 40, 145, '#ffd23c', 'center', 30, .15); escrever('3D', 470, 115, 90, '#ff6f59', 'center', 20, .15); g.restore(); if (J.t % 1 < .7) escrever(TOQ.on ? 'TOQUE PARA JOGAR' : PAD.qtd ? 'APERTE ENTER OU O BOTÃO DO CONTROLE' : 'APERTE ENTER OU CLIQUE', W / 2, 690, 36, '#fff', 'center', 10); if (!TOQ.on) escrever('M som   N música', 24, 36, 20, '#fff', 'left', 6); if (J.recorde) escrever('RECORDE ' + J.recorde, W - 24, 36, 22, '#fff', 'right', 6); }
+  if (PAINEL === 'skins') return; if (J.tela === 'titulo') { g.save(); g.translate(W / 2, 150); g.rotate(-.05); escrever('QUEBRA-MONSTRO', 0, 40, 145, '#ffd23c', 'center', 30, .15); escrever('3D', 470, 115, 90, '#ff6f59', 'center', 20, .15); g.restore(); if (J.t % 1 < .7) escrever(TOQ.on ? 'TOQUE PARA JOGAR' : PAD.qtd ? 'APERTE ENTER OU O BOTÃO DO CONTROLE' : 'APERTE ENTER OU CLIQUE', W / 2, 690, 36, '#fff', 'center', 10); if (!TOQ.on) escrever('M som   N música', 24, 36, 20, '#fff', 'left', 6); if (J.recorde) escrever('RECORDE ' + J.recorde, W - 24, 36, 22, '#fff', 'right', 6); }
   else if (J.tela === 'jogadores') {
     escrever('QUANTOS JOGADORES?', W / 2, 84, 64, '#ffd23c', 'center', 14, .15); for (let i = 0; i < 4; i++) { const x = 340 + i * 200, s = J.n === i + 1; poli([x - 80, 503, x + 90, 503, x + 80, 587, x - 90, 587], s ? CORJ[i] : 'rgba(27,20,32,.85)', s ? 8 : 4); escrever(i + 1, x, 566, 58, s ? INK : '#fff'); }
     if (J.n > 1) ['JUNTOS CONTRA OS MONSTROS', 'UNS CONTRA OS OUTROS'].forEach((t, i) => { const x = W / 2 + (i ? 225 : -225), s = J.tipo === i; poli([x - 205, 606, x + 215, 606, x + 205, 654, x - 215, 654], s ? '#ffd23c' : 'rgba(27,20,32,.85)', s ? 7 : 4); escrever(t, x, 640, 26, s ? INK : '#fff'); }); else escrever('VOCÊ CONTRA OS MONSTROS', W / 2, 640, 28, '#fff', 'center', 8);
@@ -1054,7 +1058,7 @@ function desenhar(dt = 1 / 60) {
   cam.vp = mul(perspectiva(cam.fov, ASP, .3, 160), olhar(cam.x, cam.y, cam.z, cam.tx, cam.ty, cam.tz)); LODR = J.tela !== 'luta' || J.corte || J.filme ? .003 : NIVEL > 1 ? .09 : MOVEL ? .045 : .024; cena3D(); renderizar(cena(), clamp(J.escuro, 0, .8)); if (!(NIVEL > 0 && J.tela === 'luta' && !J.filme && !J.corte && !J.pausa && vez2D++ % 2)) tela2D(); Object.assign(cam, b);
 }
 let ant = 0, acum = 0;
-function quadro(t) { requestAnimationFrame(quadro); const d = Math.min(.05, (t - ant) / 1000 || 0); medir((t - ant) / 1000); ant = t; NET.desenho = performance.now(); desToque(); desBotoes(); if (NET.parado) return; lerPads(); if (PAINEL) capturarBotao(); if (NET.jogo) { quadroRede(d); desenhar(d); return; } if (PAINEL) { aperto.clear(); desenhar(d); return; } acum += d; while (acum >= 1 / 60) { passo(1 / 60); acum -= 1 / 60; } desenhar(d); }
+function quadro(t) { requestAnimationFrame(quadro); const d = Math.min(.05, (t - ant) / 1000 || 0); medir((t - ant) / 1000); ant = t; NET.desenho = performance.now(); desToque(); desBotoes(); if (NET.parado) return; lerPads(); if (PAINEL) capturarBotao(); if (NET.jogo) { quadroRede(d); desenhar(d); return; } if (PAINEL) { if (J.tela === 'titulo') J.t += d; aperto.clear(); desenhar(d); return; } acum += d; while (acum >= 1 / 60) { passo(1 / 60); acum -= 1 / 60; } desenhar(d); }
 window.__game = { J, PAD, MUS, PODERES, TECLAS, cam, aperto, tecla, lerPads, ferir, nascer, nomes, ehCPU, qualMusica, gl, passo: (n = 1, ver = true) => { for (let i = 0; i < n; i++) passo(1 / 60); if (ver) { for (let i = 0; i < 40; i++) camera(1 / 60); desenhar(); } } };
 requestAnimationFrame(quadro);
 
@@ -1062,7 +1066,7 @@ requestAnimationFrame(quadro);
    Conexão direta (WebRTC) entre os jogadores. O dono da sala junta os
    comandos de todos e envia quadro a quadro; cada computador roda a mesma
    luta com o mesmo sorteio. Uma conferência periódica corrige diferenças. */
-const VERSAO = 'qm3d-11', LINK = 'https://leonardo-prado-aot.github.io/quebra-monstro-3d/', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+const VERSAO = 'qm3d-12', LINK = 'https://leonardo-prado-aot.github.io/quebra-monstro-3d/', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 const GOLPES = ACOES.slice(4);
 Object.assign(NET, { papel: null, eu: 0, desenho: 0, sem: 1, ap: new Set(), fila: [], cmds: [], f: 0, hash: null, hashes: {}, bits: 0, eixo: [0, 0], acum: 0, conv: [], correio: null, cod: '', casa: null, tipo: 0, cpus: 0, ocupado: false, erro: false, ping: 0, ultimo: 0, sala: null, msg: '', codigo: '', salvo: null });
 /* na rede o kit vai junto: [espada] ou [magias...] */
@@ -1131,7 +1135,8 @@ async function receber(de, o) {
   try { await c.pc.setRemoteDescription({ type: 'offer', sdp: o.sdp }); await c.pc.setLocalDescription(await c.pc.createAnswer()); await esperarRotas(c.pc); c.resp = { sdp: c.pc.localDescription.sdp }; co.mandar('ANSWER', de, c.resp); } catch { saiu(); }
 }
 function doConvidado(c, m) {
-  if (m.t === 'oi') { c.ok = true; c.nome = limpaNome(m.nome) || 'Jogador'; c.kit = kitValido(m.kit); SFX.onda(); avisoPad(c.nome.toUpperCase() + ' ENTROU'); if (NET.jogo) enviar(c, { t: 'espera' }); else NET.msg = ''; avisarSala(); desPainel(); }
+  if (m.t === 'oi') { c.ok = true; c.nome = limpaNome(m.nome) || 'Jogador'; c.kit = kitValido(m.kit); c.skin = limpaSkin(m.skin); SFX.onda(); avisoPad(c.nome.toUpperCase() + ' ENTROU'); if (NET.jogo) enviar(c, { t: 'espera' }); else NET.msg = ''; avisarSala(); desPainel(); }
+  else if (m.t === 'skin') c.skin = limpaSkin(m.s);
   else if (m.t === 'nome') { c.nome = limpaNome(m.nome) || 'Jogador'; avisarSala(); desPainel(); }
   else if (m.t === 'kit') { c.kit = kitValido(m.kit); avisarSala(); desPainel(); }
   else if (m.t === 'e') { c.bits |= m.b & 1023; c.x = clamp(m.x | 0, -100, 100); c.z = clamp(m.z | 0, -100, 100); }
@@ -1142,7 +1147,7 @@ const lugares = () => { const l = [{ nome: meuNome() }, ...prontosRede().map(c =
 function avisarSala() { if (NET.papel !== 'dono' || NET.jogo) return; const l = lugares(); prontosRede().forEach((c, i) => enviar(c, { t: 'sala', l, tipo: NET.tipo, eu: i + 1 })); }
 function iniciarRede() {
   if (lugares().length < 2) return; const cs = prontosRede(), lg = lugares(), n = lg.length, kits = [meuKit()], cpu = [false]; cs.forEach((c, i) => { c.j = i + 1; c.bits = c.x = c.z = 0; kits.push(c.kit.length ? c.kit : [8, 10, 11, 12]); cpu.push(false); }); const pad = [[9, 7, 3, 4], [0, 1, 2, 7], [5, 6, 10, 7]]; while (kits.length < n) { cpu.push(true); kits.push(pad[kits.length - 1]); }
-  const m = { t: 'ini', n, tipo: NET.tipo, kits, cpu, nomes: lg.map(q => q.nome), sem: Math.random() * 2 ** 31 | 0 }; cs.forEach(c => enviar(c, { ...m, eu: c.j })); comecarRede({ ...m, eu: 0 });
+  const m = { t: 'ini', n, tipo: NET.tipo, kits, cpu, nomes: lg.map(q => q.nome), skins: [achaSkin(CFG.skinDe[0]) || null, ...cs.map(c => c.skin || null)], sem: Math.random() * 2 ** 31 | 0 }; cs.forEach(c => enviar(c, { ...m, eu: c.j })); comecarRede({ ...m, eu: 0 });
 }
 
 /* ---------- Convidado ---------- */
@@ -1150,7 +1155,7 @@ async function entrarSala(cod) {
   sairRede(); cod = limpaCod(cod); telaCheia(); if (cod.length < 6) return diz('O código da sala tem 6 letras ou números.', true); NET.papel = 'convidado'; NET.cod = cod; NET.ocupado = true; diz('Procurando a sala ' + cod + '...');
   const c = { pc: new RTCPeerConnection({ iceServers: ICE }) }, falha = t => { if (NET.casa !== c) return; sairRede(); NET.cod = cod; diz(t, true); }; NET.casa = c; c.dc = c.pc.createDataChannel('jogo');
   ligar(c, doDono, () => { if (NET.casa !== c) return; const dentro = c.ok; sairRede(); abrirPainel('online'); diz(dentro ? 'A sala foi fechada ou a conexão caiu.' : 'Não consegui ligar vocês dois. Uma das redes pode estar bloqueando; tente outra internet.', true); });
-  c.dc.onopen = () => { c.ok = true; NET.ocupado = false; enviar(c, { t: 'oi', nome: meuNome(), kit: meuKit() }); if (NET.correio) NET.correio.fechar(); NET.correio = null; SFX.onda(); diz(''); };
+  c.dc.onopen = () => { c.ok = true; NET.ocupado = false; enviar(c, { t: 'oi', nome: meuNome(), kit: meuKit(), skin: achaSkin(CFG.skinDe[0]) }); if (NET.correio) NET.correio.fechar(); NET.correio = null; SFX.onda(); diz(''); };
   setTimeout(() => { if (!c.ok) falha('Não consegui ligar vocês dois. Uma das redes pode estar bloqueando; tente outra internet.'); }, 25000);
   try {
     await c.pc.setLocalDescription(await c.pc.createOffer()); await esperarRotas(c.pc); if (NET.casa !== c) return; const eu = 'a' + Math.random().toString(36).slice(2, 14); let achou = false, vezes = 0;
@@ -1171,7 +1176,7 @@ function doDono(m) {
 /* ---------- Luta em rede ---------- */
 function comecarRede(m) {
   NET.salvo ||= { kits: J.kits, armas: J.armas, cpu: J.cpu, n: J.n, tipo: J.tipo }; Object.assign(NET, { jogo: true, eu: m.eu, sem: m.sem | 0, fila: [], cmds: [], f: 0, hash: null, hashes: {}, bits: 0, eixo: [0, 0], acum: 0, pedido: false, ultimo: performance.now(), pediu: 0 }); NET.ap.clear();
-  Object.assign(J, { n: clamp(m.n | 0, 2, 4), tipo: m.tipo ? 1 : 0, modo: m.tipo ? 'versus' : 'equipe', kits: m.kits.map(k => separa(k).el), armas: m.kits.map(k => separa(k).arma), cpu: m.cpu, quadro: 0, t: 0, cx: 0, cz: 0, robo: false, nomes: m.nomes || [] }); fecharPainel(); comSorteio(comecar); aperto.clear();
+  Object.assign(J, { n: clamp(m.n | 0, 2, 4), tipo: m.tipo ? 1 : 0, modo: m.tipo ? 'versus' : 'equipe', kits: m.kits.map(k => separa(k).el), armas: m.kits.map(k => separa(k).arma), cpu: m.cpu, quadro: 0, t: 0, cx: 0, cz: 0, robo: false, nomes: m.nomes || [], skins: (m.skins || []).map(limpaSkin) }); fecharPainel(); comSorteio(comecar); aperto.clear();
 }
 function pararRede() { if (!NET.jogo) return; NET.jogo = false; Object.assign(J, NET.salvo); NET.salvo = null; PAD.eixo.forEach(e => { e[0] = e[1] = 0; }); irJogadores(); }
 function sairRede() { const cs = [...NET.conv, NET.casa]; if (NET.correio) NET.correio.fechar(); NET.conv = []; NET.correio = NET.casa = NET.sala = NET.papel = null; NET.msg = NET.cod = ''; NET.erro = NET.ocupado = false; cs.forEach(soltar); pararRede(); }
@@ -1246,7 +1251,7 @@ function painelOnline() {
   const f = [topo('SALA ' + NET.cod), aviso];
   if (dono) { const l = linkSala(), web = l.startsWith('http') && !/localhost|127\.0\.0\.1/.test(l); f.push(el('div', { className: 'convite' }, el('input', { id: 'link', readOnly: true, value: web ? l : NET.cod, 'aria-label': 'Convite', onclick: e => e.target.select() }), bot(avisoCop || (web ? 'Copiar link' : 'Copiar código'), () => copiar(web ? l : NET.cod), 'forte'), web ? el('a', { href: 'https://wa.me/?text=' + encodeURIComponent('Vem jogar Quebra-Monstro 3D comigo! ' + l), target: '_blank', rel: 'noopener' }, 'WhatsApp') : null)); }
   const ult = sala.l.length - 1; f.push(el('ul', { className: 'vagas' }, ...[0, 1, 2, 3].map(i => { const q = sala.l[i]; if (!q) return cartao(i, dono ? 'Lugar vazio' : 'Esperando alguém', '', dono && i === sala.l.length ? bot('+ Computador', () => { NET.cpus++; avisarSala(); desPainel(); }) : null, true); return cartao(i, q.nome, i === sala.eu ? 'você' : q.cpu ? '' : i === 0 ? 'dono da sala' : 'conectado', dono && q.cpu && i === ult ? bot('Tirar', () => { NET.cpus = Math.max(0, sala.l.filter(x => x.cpu).length - 1); avisarSala(); desPainel(); }) : null); })));
-  f.push(dono ? el('div', { className: 'duas modo' }, ...['JUNTOS contra os monstros', 'VERSUS uns contra os outros'].map((t, i) => bot(t, () => { NET.tipo = i; avisarSala(); desPainel(); }, NET.tipo === i ? 'sim' : ''))) : el('p', { className: 'modo' }, sala.tipo ? 'VERSUS: uns contra os outros' : 'JUNTOS contra os monstros'), campoNome(), campoPoderes());
+  f.push(dono ? el('div', { className: 'duas modo' }, ...['JUNTOS contra os monstros', 'VERSUS uns contra os outros'].map((t, i) => bot(t, () => { NET.tipo = i; avisarSala(); desPainel(); }, NET.tipo === i ? 'sim' : ''))) : el('p', { className: 'modo' }, sala.tipo ? 'VERSUS: uns contra os outros' : 'JUNTOS contra os monstros'), campoNome(), campoPoderes(), el('div', { className: 'lin' }, bot('Trocar minha skin', abrirSkins)));
   f.push(dono ? el('button', { type: 'button', className: 'forte grande', disabled: sala.l.length < 2, onclick: iniciarRede }, sala.l.length < 2 ? 'ESPERANDO UM AMIGO ENTRAR' : 'COMEÇAR A LUTA') : el('p', { className: 'msg' }, 'Tudo certo! A luta começa quando o dono da sala quiser.'), el('div', { className: 'lin' }, bot('Sair da sala', () => { sairRede(); desPainel(); }))); return f;
 }
 let convite = (location.hash.match(/^#sala-([a-z0-9]{6})$/i) || [])[1] || '';
@@ -1263,7 +1268,7 @@ function painelOpcoes() {
   f.push(el('h3', {}, 'Som'), vol('Música ', MUS.nivel, v => { MUS.nivel = v; try { localStorage.setItem('qm_musica', v); } catch {} }), vol('Efeitos ', CFG.efeitos, v => { CFG.efeitos = v; salvarCFG(); }), el('h3', {}, 'Imagem e vibração'), el('label', { className: 'lin' }, 'Gráficos ', el('select', { id: 'quali', onchange: e => { CFG.quali = e.target.value; NIVEL = nivelDe(); MED.n = MED.s = MED.antes = 0; MED.fim = false; salvarCFG(); ajustar(); } }, ...[['auto', 'Automático'], ['alta', 'Alta'], ['media', 'Média'], ['leve', 'Leve']].map(([v, t]) => el('option', { value: v, selected: CFG.quali === v }, t)))), liga('Tremor da tela', 'semTremor', true), liga('Vibração do controle', 'semVibrar', true));
   f.push(el('div', { className: 'lin fim' }, document.fullscreenEnabled ? bot(document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).then(desPainel, () => {}); }) : null, bot('Fechar', fecharPainel, 'forte'))); return f;
 }
-function desPainel() { if (!PAINEL) return; const s = elP.scrollTop, at = document.activeElement && document.activeElement.id; elP.hidden = false; elP.replaceChildren(...(PAINEL === 'online' ? painelOnline() : PAINEL === 'jogar' ? painelJogar() : painelOpcoes()).filter(Boolean)); elP.scrollTop = s; if (at && document.getElementById(at)) { const e = document.getElementById(at); e.focus(); if (e.id === 'nome' || e.id === 'cod') e.setSelectionRange(e.value.length, e.value.length); } }
+function desPainel() { if (!PAINEL) return; const s = elP.scrollTop, at = document.activeElement && document.activeElement.id; elP.hidden = false; elP.className = PAINEL === 'skins' && J.tela === 'titulo' ? 'lado' : ''; elP.replaceChildren(...(PAINEL === 'online' ? painelOnline() : PAINEL === 'jogar' ? painelJogar() : PAINEL === 'skins' ? painelSkins() : painelOpcoes()).filter(Boolean)); elP.scrollTop = s; if (at && document.getElementById(at)) { const e = document.getElementById(at); e.focus(); if (e.id === 'nome' || e.id === 'cod') e.setSelectionRange(e.value.length, e.value.length); } }
 const FIXAS = ['KeyM', 'KeyN', 'KeyP', 'Enter', 'Escape'];
 addEventListener('keydown', e => { // captura de tecla nova e ESC do painel
   if (!PAINEL) return; if (e.code === 'Escape') { e.preventDefault(); if (captura) { captura = null; avisoOp = ''; desPainel(); } else fecharPainel(); return; } if (!captura || captura.t !== 'tecla') return; e.preventDefault(); e.stopPropagation();
@@ -1278,8 +1283,113 @@ function capturarBotao() { // chamado a cada quadro com o painel aberto
 }
 addEventListener('gamepadconnected', () => { lerPads(); if (PAINEL === 'opcoes') desPainel(); }); addEventListener('gamepaddisconnected', () => { lerPads(); if (PAINEL === 'opcoes') desPainel(); });
 elB.append(bot('ONLINE', e => { acordarSom(); abrirPainel('online'); }), bot('OPÇÕES', () => { acordarSom(); abrirPainel('opcoes'); }));
-function desBotoes() { const v = !PAINEL && (['titulo', 'jogadores', 'kit'].includes(J.tela) || J.pausa); if (elB.hidden === v) elB.hidden = !v; elB.firstChild.hidden = J.tela === 'luta' || NET.jogo; }
+function desBotoes() { const pele = PAINEL === 'skins' && J.tela === 'titulo'; if (document.body.classList.contains('pele') !== pele) document.body.classList.toggle('pele', pele); const v = !PAINEL && (['titulo', 'jogadores', 'kit'].includes(J.tela) || J.pausa); if (elB.hidden === v) elB.hidden = !v; elB.children[0].hidden = elB.children[1].hidden = J.tela === 'luta' || NET.jogo; }
 aplicarCFG(); Object.assign(window.__game, { NET, CFG, criarSala, entrarSala, sairRede, linkSala, lugares, iniciarRede, deixarLuta, abrirPainel, fecharPainel, resumo, quadroRede, desenhar });
+
+/* ============================ SKINS ============================
+   Uma skin é só dados: cores das partes, penteado, acessório e um desenho 8x8 na camisa. */
+const PARTES = [['cabelo', 'Cabelo'], ['mecha', 'Mecha'], ['pele', 'Pele'], ['olho', 'Olhos'], ['cachecol', 'Cachecol'], ['roupa', 'Jaqueta'], ['camisa', 'Camisa'], ['detalhe', 'Cinto e enfeites'], ['luva', 'Luvas e botas'], ['calca', 'Calça'], ['sola', 'Sola']];
+const PENTEADOS = ['Chanel comprido', 'Espetado', 'Rabo alto', 'Cachos', 'Sem cabelo'], ACESSORIOS = ['Nenhum', 'Óculos redondos', 'Gorro de pompom', 'Coroa de papel', 'Chifres', 'Antenas', 'Mochila'];
+const BASE_SKIN = { luva: '#ffd9a0', camisa: '#f7ead0', detalhe: '#ffd23c', sola: '#5b3a2a', pent: 0, acess: 0, emb: null };
+const monta = (nome, cores, pent = 0, acess = 0, emb = null) => { const o = { ...BASE_SKIN, nome, pent, acess, emb }; PARTES.forEach(([k], i) => { if (cores[i]) o[k] = cores[i]; }); return o; };
+const des = (txt, cor) => txt.replace(/\s/g, '').split('').map(c => cor[c] || 0); // desenho 8x8 em letras
+const PRONTAS = [
+  ...VISUAL.map((v, i) => ({ ...BASE_SKIN, ...v, nome: ['Nina', 'Ferrugem', 'Amora', 'Mata'][i] })),
+  monta('Abelha', ['#3b2a1f', '#ffd23c', '#8d5a3a', '#3b2a1f', '#ffd23c', '#3b2f2a', '#ffd23c', '#fff6e3', '#ffd23c', '#3b2f2a', '#241c18'], 3, 5, des('........ yyyyyyyy kkkkkkkk yyyyyyyy kkkkkkkk yyyyyyyy kkkkkkkk ........', { y: '#ffd23c', k: '#3b2f2a' })),
+  monta('Napolitano', ['#6b4030', '#ff9db5', '#f0c7a0', '#6b4030', '#ff9db5', '#fff1d6', '#ff9db5', '#e2543d', '#fff1d6', '#6b4030', '#4a2c22'], 2, 2, des('rrrrrrrr rrrrrrrr wwwwwwww wwwwwwww wwwwwwww bbbbbbbb bbbbbbbb bbbbbbbb', { r: '#ff9db5', w: '#fff1d6', b: '#6b4030' })),
+  monta('Sucata', ['#8b969c', '#e0693f', '#b9c4c8', '#5fe0c8', '#e0693f', '#6d7a80', '#4b565c', '#5fe0c8', '#d98a2b', '#59656b', '#33393d'], 4, 5, des('........ .gggggg. .g....g. .g.rr.g. .g.rr.g. .g....g. .gggggg. ........', { g: '#5fe0c8', r: '#ff5a3c' })),
+  monta('Rei do Milho', ['#f0c53a', '#8fd14f', '#a86a42', '#4c8a35', '#8fd14f', '#4c8a35', '#f0c53a', '#fff1b8', '#fff1b8', '#3c6b2c', '#5b3a2a'], 1, 3, des('..yyyy.. .yoyoyy. .oyoyoy. .yoyoyy. .oyoyoy. g.yoyo.g .g.yy.g. ..gggg..', { y: '#f0c53a', o: '#d99a1f', g: '#8fd14f' })),
+  monta('Meia-Noite', ['#1f2440', '#a9c4e8', '#c99a7a', '#a9c4e8', '#3a4a86', '#2a3058', '#141830', '#ffe07a', '#a9c4e8', '#1f2440', '#0f1222'], 0, 6, des('........ ...yy... ..yy..s. .yyy.... .yyy.... ..yy...s ...yyy.. ........', { y: '#ffe07a', s: '#ffffff' })),
+  monta('Pimenta', ['#b3261e', '#ffb02e', '#7a4630', '#ffb02e', '#3f8a3a', '#8c1d18', '#ffb02e', '#3f8a3a', '#ffe0c0', '#4a1512', '#2a0d0b'], 1, 4, des('....gg.. ...gg... ..rrrr.. ..rrrr.. ..rrr... ...rr... ...r.... ........', { g: '#3f8a3a', r: '#d9322a' }))
+];
+const corOk = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c), inteiro = (n, m) => Number.isInteger(n) && n >= 0 && n < m ? n : 0;
+function limpaSkin(s) { // vale também para o que chega dos amigos: só entram cores e números conhecidos
+  if (!s || typeof s !== 'object') return null; const o = { nome: limpaNome(s.nome) || 'Minha skin', pent: inteiro(s.pent, PENTEADOS.length), acess: inteiro(s.acess, ACESSORIOS.length), emb: null };
+  for (const [k] of PARTES) o[k] = corOk(s[k]) ? s[k].toLowerCase() : PRONTAS[0][k]; if (Array.isArray(s.emb) && s.emb.length === 64 && s.emb.some(corOk)) o.emb = s.emb.map(c => corOk(c) ? c.toLowerCase() : 0); return o;
+}
+if (!Array.isArray(CFG.skins)) CFG.skins = []; CFG.skins = CFG.skins.map(limpaSkin).filter(Boolean).slice(0, 12); if (!Array.isArray(CFG.skinDe)) CFG.skinDe = ['p0', 'p1', 'p2', 'p3'];
+const achaSkin = id => { const n = +String(id).slice(1); return String(id)[0] === 'm' ? CFG.skins[n] : PRONTAS[n]; };
+const skinDe = j => (PAINEL === 'skins' && SK.edita && SK.j === j ? SK.edita : achaSkin(CFG.skinDe[j])) || PRONTAS[j];
+const SK = { j: 0, edita: null, id: '', msg: '', erro: false, tinta: '#e2543d' };
+
+/* ---------- Modelo para baixar e pintar ---------- */
+const MOD = { w: 800, h: 1000, marca: '#12a08c', caixas: { cabelo: [300, 110, 200, 90], mecha: [540, 110, 130, 90], pele: [310, 220, 180, 130], olho: [540, 240, 130, 80], cachecol: [300, 370, 200, 50], roupa: [110, 440, 190, 200], camisa: [540, 440, 150, 90], detalhe: [540, 550, 150, 90], luva: [110, 670, 190, 90], calca: [320, 670, 200, 190], sola: [540, 670, 150, 90] }, emb: [320, 440, 200] };
+function desenhaModelo(s) {
+  const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = MOD.w; c.height = MOD.h; q.fillStyle = '#ffffff'; q.fillRect(0, 0, MOD.w, MOD.h); q.fillStyle = MOD.marca; for (const [x, y] of [[0, 0], [760, 0], [0, 960], [760, 960]]) q.fillRect(x, y, 40, 40);
+  q.textAlign = 'center'; q.fillStyle = '#222'; q.font = 'bold 30px sans-serif'; q.fillText('MODELO DE SKIN: QUEBRA-MONSTRO 3D', 400, 50); q.font = '18px sans-serif'; q.fillText('Pinte dentro dos quadros, salve em PNG e envie no jogo.', 400, 80); q.fillText('Não corte nem mude o tamanho. Deixe os 4 cantos verdes como estão.', 400, 905); q.fillText('O quadro do meio tem 8 x 8 quadradinhos: é o desenho da camisa.', 400, 932);
+  q.lineWidth = 4; q.strokeStyle = '#222'; for (const [k, nome] of PARTES) { const [x, y, w, h] = MOD.caixas[k]; q.fillStyle = s[k]; q.fillRect(x, y, w, h); q.strokeRect(x - 2, y - 2, w + 4, h + 4); q.fillStyle = '#222'; q.font = '15px sans-serif'; const lado = x < 300 || x > 500; q.textAlign = lado ? 'center' : 'right'; q.fillText(nome, lado ? x + w / 2 : x - 10, lado ? y - 7 : y + 20); }
+  const [ex, ey, ew] = MOD.emb, u = ew / 8; for (let i = 0; i < 64; i++) { q.fillStyle = s.emb && s.emb[i] || s.camisa; q.fillRect(ex + i % 8 * u, ey + (i >> 3) * u, u, u); q.lineWidth = 1; q.strokeStyle = 'rgba(0,0,0,.25)'; q.strokeRect(ex + i % 8 * u, ey + (i >> 3) * u, u, u); } q.lineWidth = 4; q.strokeStyle = '#222'; q.strokeRect(ex - 2, ey - 2, ew + 4, ew + 4); return c;
+}
+function baixaModelo(s) { desenhaModelo(s).toBlob(b => { const a = el('a', { href: URL.createObjectURL(b), download: 'modelo-skin-quebra-monstro.png' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); avisaSkin('Modelo baixado. Pinte, salve e toque em "Enviar imagem".'); }, 'image/png'); }
+const hex = (r, g1, b) => '#' + [r, g1, b].map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+function corForte(d, L, x, y, w, h, pula) { // cor que mais aparece num pedaço da imagem
+  const m = new Map(); x = Math.floor(x); y = Math.floor(y); w = Math.max(1, Math.floor(w)); h = Math.max(1, Math.floor(h)); const p = Math.max(1, Math.floor(Math.min(w, h) / 24));
+  for (let j = y; j < y + h; j += p) for (let i = x; i < x + w; i += p) { const o = (j * L + i) * 4; if (!(d[o + 3] > 100) || (pula && pula(d[o], d[o + 1], d[o + 2]))) continue; const k = (d[o] >> 5) << 6 | (d[o + 1] >> 5) << 3 | d[o + 2] >> 5, v = m.get(k) || [0, 0, 0, 0]; v[0]++; v[1] += d[o]; v[2] += d[o + 1]; v[3] += d[o + 2]; m.set(k, v); }
+  let b = null; for (const v of m.values()) if (!b || v[0] > b[0]) b = v; return b ? hex(b[1] / b[0], b[2] / b[0], b[3] / b[0]) : null;
+}
+function leModelo(d) { // modelo pintado: cada quadro vira a cor de uma parte
+  const s = { ...PRONTAS[0], emb: [] }, m = rgb(MOD.marca).map(v => v * 255); for (const [x, y] of [[12, 12], [772, 12], [12, 972], [772, 972]]) { const c = corForte(d, MOD.w, x, y, 16, 16); if (!c || rgb(c).some((v, i) => Math.abs(v * 255 - m[i]) > 45)) return null; }
+  for (const [k] of PARTES) { const [x, y, w, h] = MOD.caixas[k]; s[k] = corForte(d, MOD.w, x + w * .12, y + h * .12, w * .76, h * .76) || s[k]; }
+  const [ex, ey, ew] = MOD.emb, u = ew / 8; for (let i = 0; i < 64; i++) { const c = corForte(d, MOD.w, ex + i % 8 * u + 5, ey + (i >> 3) * u + 5, u - 10, u - 10); s.emb.push(c && rgb(c).some((v, q) => Math.abs(v - rgb(s.camisa)[q]) > .05) ? c : 0); } return s;
+}
+function adaptaImagem(d, L, A) { // qualquer imagem de personagem em pé: separa por altura
+  const f = [d[0], d[1], d[2]], transp = d[3] < 100, fundo = (r, g1, b) => !transp && Math.abs(r - f[0]) + Math.abs(g1 - f[1]) + Math.abs(b - f[2]) < 48; let x0 = L, x1 = 0, y0 = A, y1 = 0;
+  for (let y = 0; y < A; y += 2) for (let x = 0; x < L; x += 2) { const o = (y * L + x) * 4; if (d[o + 3] > 100 && !fundo(d[o], d[o + 1], d[o + 2])) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+  if (x1 - x0 < 8 || y1 - y0 < 8) { x0 = y0 = 0; x1 = L; y1 = A; } const w = x1 - x0, h = y1 - y0, pega = (a, b, c, e) => corForte(d, L, x0 + w * a, y0 + h * b, w * (c - a), h * (e - b), fundo), s = { ...PRONTAS[0], emb: [] };
+  const lista = { cabelo: [.3, 0, .7, .1], mecha: [.2, .06, .8, .16], pele: [.4, .13, .6, .2], cachecol: [.35, .2, .65, .27], roupa: [0, .28, .27, .48], camisa: [.4, .27, .6, .45], detalhe: [.35, .46, .65, .54], calca: [.25, .56, .75, .84], luva: [0, .42, 1, .56], sola: [.2, .93, .8, 1] }; for (const k in lista) s[k] = pega(...lista[k]) || s[k];
+  for (let i = 0; i < 64; i++) { const a = .36 + i % 8 * .035, b = .26 + (i >> 3) * .026; s.emb.push(pega(a, b, a + .035, b + .026) || 0); } return s;
+}
+async function enviaImagem(arq) {
+  if (!arq) return; if (arq.size > 12e6) return avisaSkin('A imagem é grande demais. Use uma de até 12 MB.', true);
+  try {
+    const b = await createImageBitmap(arq), c = document.createElement('canvas'), ler = (w, h) => { c.width = w; c.height = h; const q = c.getContext('2d', { willReadFrequently: true }); q.clearRect(0, 0, w, h); q.drawImage(b, 0, 0, w, h); return q.getImageData(0, 0, w, h).data; };
+    let s = Math.abs(b.width / b.height - .8) < .02 ? leModelo(ler(MOD.w, MOD.h)) : null; const mod = !!s; if (!s) { const e = Math.min(1, 512 / Math.max(b.width, b.height)), w = Math.max(8, Math.round(b.width * e)), h = Math.max(8, Math.round(b.height * e)); s = adaptaImagem(ler(w, h), w, h); }
+    SK.edita = limpaSkin({ ...s, nome: arq.name.replace(/\.[^.]*$/, '').startsWith('modelo-skin') ? 'Minha skin' : arq.name.replace(/\.[^.]*$/, '') }); SK.id = ''; avisaSkin(mod ? 'Modelo lido! Confira na personagem e salve.' : 'Adaptei as cores da imagem. Ajuste o que quiser e salve.');
+  } catch { avisaSkin('Não consegui abrir essa imagem. Use PNG ou JPG.', true); }
+}
+function avisaSkin(m, erro = false) { SK.msg = m; SK.erro = erro; desPainel(); }
+function mudouSkin() { salvarCFG(); if (NET.papel === 'convidado') enviar(NET.casa, { t: 'skin', s: achaSkin(CFG.skinDe[0]) }); }
+
+/* ---------- Painel ---------- */
+function abrirSkins() { SK.edita = null; SK.msg = ''; if (!NET.jogo && J.tela !== 'luta') J.tela = 'titulo'; abrirPainel('skins'); }
+const faixaCor = s => el('i', { className: 'amostra', style: `background:linear-gradient(90deg,${['cabelo', 'pele', 'roupa', 'camisa', 'calca', 'luva'].map((k, i) => `${s[k]} ${i * 16.7}% ${(i + 1) * 16.7}%`).join(',')})` });
+function painelSkins() {
+  const f = [el('header', {}, el('h2', {}, 'SKINS'), bot(NET.papel ? 'Voltar à sala' : 'Fechar', () => NET.papel ? abrirPainel('online') : fecharPainel()))]; if (SK.msg) f.push(el('p', { className: 'msg' + (SK.erro ? ' erro' : ''), role: 'status' }, SK.msg));
+  const arq = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', hidden: true, onchange: e => enviaImagem(e.target.files[0]) });
+  if (SK.edita) {
+    const s = SK.edita, muda = (k, v) => { s[k] = v; }; f.push(el('label', { className: 'nome' }, 'Nome', el('input', { id: 'sknome', maxLength: 12, value: s.nome, autocomplete: 'off', oninput: e => muda('nome', e.target.value) })));
+    f.push(el('div', { className: 'cores' }, ...PARTES.map(([k, n]) => el('label', {}, el('input', { type: 'color', id: 'sk-' + k, value: s[k], oninput: e => muda(k, e.target.value) }), n))));
+    const lista = (t, k, l) => el('label', { className: 'lin' }, t, el('select', { id: 'sk-' + k, onchange: e => muda(k, +e.target.value) }, ...l.map((n, i) => el('option', { value: i, selected: s[k] === i }, n)))); f.push(lista('Penteado', 'pent', PENTEADOS), lista('Acessório', 'acess', ACESSORIOS));
+    const cx = el('canvas', { width: 192, height: 192, className: 'pinta', 'aria-label': 'Desenho da camisa, 8 por 8' }), q = cx.getContext('2d'), des1 = () => { for (let i = 0; i < 64; i++) { q.fillStyle = s.emb && s.emb[i] || s.camisa; q.fillRect(i % 8 * 24, (i >> 3) * 24, 23, 23); } }, pinta = e => { const r = cx.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * 8), y = Math.floor((e.clientY - r.top) / r.height * 8); if (x < 0 || y < 0 || x > 7 || y > 7) return; s.emb ||= Array(64).fill(0); s.emb[y * 8 + x] = SK.borracha ? 0 : SK.tinta; des1(); };
+    cx.onpointerdown = e => { e.preventDefault(); cx.setPointerCapture(e.pointerId); pinta(e); }; cx.onpointermove = e => { if (e.buttons) pinta(e); }; des1();
+    f.push(el('h3', {}, 'Desenho da camisa'), el('div', { className: 'lin' }, cx, el('div', {}, el('label', { className: 'lin' }, el('input', { type: 'color', value: SK.tinta, oninput: e => { SK.tinta = e.target.value; SK.borracha = false; } }), 'Tinta'), el('div', { className: 'lin' }, bot('Pincel', () => { SK.borracha = false; desPainel(); }, SK.borracha ? '' : 'sim'), bot('Borracha', () => { SK.borracha = true; desPainel(); }, SK.borracha ? 'sim' : ''), bot('Limpar', () => { s.emb = null; desPainel(); })))));
+    f.push(el('div', { className: 'lin fim' }, bot('SALVAR E USAR', () => { const n = limpaSkin(s); let i = SK.id ? +SK.id.slice(1) : CFG.skins.length; if (!SK.id && i >= 12) return avisaSkin('Você já tem 12 skins. Apague uma para salvar outra.', true); CFG.skins[i] = n; CFG.skinDe[SK.j] = 'm' + i; SK.edita = null; mudouSkin(); SFX.magia(); avisaSkin('Skin salva!'); }, 'forte'), bot('Baixar esta como modelo', () => baixaModelo(limpaSkin(s))), bot('Cancelar', () => { SK.edita = null; avisaSkin(''); }))); return f;
+  }
+  if (!TOQ.on && !NET.papel) f.push(el('div', { className: 'lin' }, 'Skin do: ', ...[0, 1, 2, 3].map(j => bot('J' + (j + 1), () => { SK.j = j; desPainel(); }, SK.j === j ? 'sim' : '')))); else SK.j = 0;
+  const cart = (id, s) => el('button', { type: 'button', className: CFG.skinDe[SK.j] === id ? 'sim' : '', 'aria-pressed': CFG.skinDe[SK.j] === id, onclick: () => { CFG.skinDe[SK.j] = id; SK.msg = ''; mudouSkin(); SFX.menu(); desPainel(); } }, faixaCor(s), s.nome);
+  f.push(el('h3', {}, 'Prontas'), el('div', { className: 'peles' }, ...PRONTAS.map((s, i) => cart('p' + i, s)))); if (CFG.skins.length) f.push(el('h3', {}, 'Minhas skins'), el('div', { className: 'peles' }, ...CFG.skins.map((s, i) => cart('m' + i, s))));
+  const at = CFG.skinDe[SK.j]; f.push(el('div', { className: 'lin' }, bot('Criar a partir desta', () => { SK.edita = limpaSkin({ ...skinDe(SK.j), nome: at[0] === 'm' ? skinDe(SK.j).nome : 'Minha skin' }); SK.id = ''; avisaSkin(''); }, 'forte'), at[0] === 'm' ? bot('Editar', () => { SK.edita = limpaSkin(skinDe(SK.j)); SK.id = at; avisaSkin(''); }) : null, at[0] === 'm' ? bot(SK.apaga === at ? 'Apagar mesmo?' : 'Apagar', () => { if (SK.apaga !== at) { SK.apaga = at; return desPainel(); } SK.apaga = ''; const n = +at.slice(1); CFG.skins.splice(n, 1); CFG.skinDe = CFG.skinDe.map((d, j) => { if (d[0] !== 'm') return d; const k = +d.slice(1); return k === n ? 'p' + j : k > n ? 'm' + (k - 1) : d; }); mudouSkin(); avisaSkin('Skin apagada.'); }) : null));
+  f.push(el('h3', {}, 'Fazer no seu programa de desenho'), el('p', {}, '1. Baixe o modelo. 2. Pinte os quadros. 3. Envie a imagem. O jogo adapta para a personagem. Também dá para enviar o desenho de um boneco em pé que você fez: o jogo aproveita as cores.'), el('div', { className: 'lin' }, bot('Baixar modelo', () => baixaModelo(skinDe(SK.j))), bot('Enviar imagem', () => arq.click(), 'forte'), arq)); return f;
+}
+elB.insertBefore(bot('SKINS', () => { acordarSom(); abrirSkins(); }), elB.lastChild);
+
+/* ---------- Penteados, acessórios e desenho da camisa em 3D ---------- */
+function penteado(C, v, b) {
+  const c = v.cabelo; if (v.pent === 4) return; D(M.meia, N(C, 0, .03, -.02, -.3, 0, 0, .31, .32, .31), c); D(M.esf, N(C, 0, -.04 + (v.pent ? .06 : 0), -.12, 0, 0, 0, .29, v.pent ? .24 : .3, .21), c);
+  if (!v.pent) { D(M.esf, N(C, -.23, -.2, -.05, 0, 0, -.12 + b * .03, .1, .29, .13), c); D(M.esf, N(C, .24, -.08, -.05, 0, 0, .1, .08, .17, .12), c); D(M.cone, N(C, .02, -.28, -.2, Math.PI + .3 + b * .04, 0, 0, .16, .32, .1), c); }
+  else if (v.pent === 1) for (let i = 0; i < 11; i++) { const a = i * 2.4, r = i < 4 ? .1 : .23, y = i < 4 ? .3 : .17; D(M.cone, N(C, Math.cos(a) * r, y, Math.sin(a) * r - .04, Math.sin(a) * (i < 4 ? .4 : 1.1) - .15, 0, -Math.cos(a) * (i < 4 ? .4 : 1.1), .1, .27, .1), i % 5 === 2 ? v.mecha : c); }
+  else if (v.pent === 2) { D(M.rosca, N(C, 0, .3, -.17, -.5, 0, 0, .07), v.detalhe); let m = N(C, 0, .33, -.2, -.9 + b * .05); for (let i = 0; i < 4; i++) { D(M.esf, N(m, 0, .08, 0, 0, 0, 0, .13 - i * .022, .15, .13 - i * .022), i === 3 ? v.mecha : c); m = N(m, 0, .16, 0, -.55 + b * .04); } }
+  else for (let i = 0; i < 16; i++) { const a = i * 2.4, h = i / 16, r = .3 * Math.sqrt(1 - h * h * .8); if (Math.sin(a) > .35 && h < .55) continue; D(M.esf, N(C, Math.cos(a) * r, .02 + h * .32, Math.sin(a) * r * .9 - .04, 0, 0, 0, .12), i % 6 === 3 ? v.mecha : c); }
+}
+function acessorio(C, T, v, b) {
+  const a = v.acess, d = v.detalhe; if (a === 1) { for (const s of [-1, 1]) D(M.toro, N(C, s * .105, -.01, .27, Math.PI / 2, 0, -s * .3, .085, .11, .085), d); D(M.cubo, N(C, 0, 0, .29, 0, 0, 0, .06, .016, .016), d); }
+  else if (a === 2) { D(M.meia, N(C, 0, .1, -.03, -.12, 0, 0, .33, .32, .33), d); D(M.toro, N(C, 0, .11, -.03, -.12, 0, 0, .32, .55, .32), v.cachecol); D(M.esf, N(C, 0, .45, -.08, 0, 0, 0, .09), v.cachecol); }
+  else if (a === 3) { D(M.toro, N(C, 0, .24, -.03, -.1, 0, 0, .25, .4, .25), d); for (let i = 0; i < 7; i++) { const q = i / 7 * TAU; D(M.pir, N(C, Math.sin(q) * .25, .24, Math.cos(q) * .25 - .03, 0, q, 0, .07, .17, .025), d); } }
+  else if (a === 4) for (const s of [-1, 1]) { let m = N(C, s * .18, .22, .02, .1, 0, -s * .6); for (let i = 0; i < 3; i++) { D(i < 2 ? M.cil : M.cone, N(m, 0, i < 2 ? .05 : 0, 0, 0, 0, 0, .055 - i * .013, i < 2 ? .1 : .13, .055 - i * .013), i === 2 ? '#fff6e3' : d); m = N(m, 0, .1, 0, 0, 0, s * .5); } }
+  else if (a === 5) for (const s of [-1, 1]) { D(M.cil, N(C, s * .13, .38, 0, .1 + b * .05, 0, -s * .35, .016, .26, .016), v.cachecol); D(M.esf, N(C, s * .18, .52, .02 + b * .01, 0, 0, 0, .06), d, .5); }
+  else if (a === 6) { D(M.cubo, N(T, 0, .32, -.27, 0, 0, 0, .36, .4, .2), d); D(M.cubo, N(T, 0, .24, -.39, 0, 0, 0, .24, .17, .06), v.cachecol); }
+}
+function emblema(T, e) { for (let y = 0; y < 8; y++) for (let x = 0; x < 8;) { const c = e[y * 8 + x]; let n = 1; while (x + n < 8 && e[y * 8 + x + n] === c) n++; if (c) D(M.cubo, N(T, (x + n / 2 - 4) * .029, .47 - y * .042, .19, -.08, 0, 0, .0295 * n, .0425, .045), c, .15, 0); x += n; } }
 
 /* ============================ CELULAR ============================ */
 const elT = document.getElementById('toque'), elA = document.getElementById('alavanca'), elC = document.getElementById('contexto'), elG = document.getElementById('girar');
@@ -1310,7 +1420,7 @@ function lutarToque() { telaCheia(); if (!J.kits[0].length) J.kits[0].push(8); J
 function painelJogar() {
   const k = J.kits[0], f = [el('header', {}, el('h2', {}, 'JOGAR'), bot('Fechar', fecharPainel)), el('h3', {}, 'Lutadores'), el('div', { className: 'quatro' }, ...[1, 2, 3, 4].map(n => bot(n === 1 ? 'Só eu' : `Eu + ${n - 1}`, () => { J.n = n; desPainel(); }, J.n === n ? 'sim' : '')))];
   if (J.n > 1) f.push(el('div', { className: 'duas modo' }, ...['JUNTOS contra os monstros', 'VERSUS todos contra todos'].map((t, i) => bot(t, () => { J.tipo = i; desPainel(); }, J.tipo === i ? 'sim' : ''))), el('p', {}, 'O computador controla os outros. Para jogar com amigos, use o ONLINE.'));
-  f.push(el('h3', {}, J.armas[0] ? 'Minha espada' : `Minhas magias (${k.length}/4)`), escolheArma(J.armas[0] ? [J.armas[0]] : k, n => { const s = separa(n); J.armas[0] = s.arma; if (s.arma) J.ultArma[0] = J.pods[0] = s.arma; else { J.kits[0] = s.el; J.pods[0] = s.el[0] || 0; } desPainel(); }), el('button', { type: 'button', className: 'forte grande', disabled: !k.length, onclick: lutarToque }, k.length ? 'LUTAR!' : 'ESCOLHA UM PODER'), el('div', { className: 'lin' }, bot('Jogar online', () => abrirPainel('online')), bot('Opções', () => abrirPainel('opcoes')))); return f;
+  f.push(el('h3', {}, J.armas[0] ? 'Minha espada' : `Minhas magias (${k.length}/4)`), escolheArma(J.armas[0] ? [J.armas[0]] : k, n => { const s = separa(n); J.armas[0] = s.arma; if (s.arma) J.ultArma[0] = J.pods[0] = s.arma; else { J.kits[0] = s.el; J.pods[0] = s.el[0] || 0; } desPainel(); }), el('button', { type: 'button', className: 'forte grande', disabled: !k.length, onclick: lutarToque }, k.length ? 'LUTAR!' : 'ESCOLHA UM PODER'), el('div', { className: 'lin' }, bot('Jogar online', () => abrirPainel('online')), bot('Skins', abrirSkins), bot('Opções', () => abrirPainel('opcoes')))); return f;
 }
 const irMenu = () => { if (NET.jogo) return deixarLuta(); irJogadores(); };
 let ctxAtual = '';
