@@ -601,16 +601,16 @@ SFX.espada = () => { ruido(.1, .22, 6500); som('triangle', 1500, 480, .09, .06);
 const corte = (p, r, cor, y = 1.05, inc = 0, yaw = p.yaw) => J.part.push({ x: p.x, y: p.y + y, z: p.z, yaw, inc, t: 0, vida: .2, cor, tam: r, m: 'corte' });
 function raio3D(x, z, i, a = 1) { let px = x, pz = z; for (let k = 0; k < 6; k++) { const nx = x + Math.sin(i * 3 + k * 2.3 + J.quadro) * .5, nz = z + Math.cos(i * 5 + k * 1.7 + J.quadro) * .5, dx = nx - px, dz = nz - pz; D(M.cilP, N(I, (px + nx) / 2, .6 + k * 1.2, (pz + nz) / 2, Math.atan2(dz, 1.2), 0, -Math.atan2(dx, 1.2), .09, 1.35, .09), k % 2 ? '#fff6b0' : '#ffd84a', 2, 0, a); px = nx; pz = nz; } }
 PODERES.push(
-  { nome: 'RABO DE ARRAIA', curto: 'ARRAIA', aura: '#3fc7b5', kn: 'Maré Cortante', kc: 4.5, txt: 'Lâmina curva e leve. Solta um corte de água que atravessa todos.', esp: { alc: 2.6, d: 14, f: 29, v: .88, vs: .79 },
+  { nome: 'RABO DE ARRAIA', curto: 'ARRAIA', aura: '#3fc7b5', kn: 'Maré Cortante', kc: 4.5, txt: 'Lâmina curva e leve. Solta um corte de água que atravessa todos.', esp: { alc: 2.6, d: 14, f: 29, v: .88, vs: .82 },
     k(p) { golpe(p, 'soco1', .3); SFX.espada(); SFX.magia(); corte(p, 2.4, this.aura); const s = Math.sin(p.yaw), c = Math.cos(p.yaw); tiro({ x: p.x + s, z: p.z + c, vx: s * 15, vz: c * 15, vida: .8, dono: p, dano: 38, r: 1.2, tipo: 'corte', cor: this.aura, fura: true, forte: true }); },
   },
-  { nome: 'QUEBRA-TELHA', curto: 'TELHA', aura: '#e0693f', kn: 'Tombo de Obra', kc: 6.5, txt: 'Um bloco de tijolos com cabo. Lenta, mas a mais forte de todas.', esp: { alc: 2.9, d: 25, f: 50, v: 1.45, vs: .61 },
+  { nome: 'QUEBRA-TELHA', curto: 'TELHA', aura: '#e0693f', kn: 'Tombo de Obra', kc: 6.5, txt: 'Um bloco de tijolos com cabo. Lenta, mas a mais forte de todas.', esp: { alc: 2.9, d: 25, f: 50, v: 1.45, vs: .59 },
     k(p) { p.est = 'mergulho'; p.et = 0; p.vy = 9.5; p.vx = Math.sin(p.yaw) * 7; p.vz = Math.cos(p.yaw) * 7; p.inv = Math.max(p.inv, .8); p.poseFixa = 'cima'; SFX.vento(); },
   },
-  { nome: 'PENTE DE RAIO', curto: 'PENTE', aura: '#ffd84a', kn: 'Risca-Faísca', kc: 4, txt: 'Lâmina com dentes de pente. A mais rápida; atravessa a arena num raio.', esp: { alc: 2.3, d: 11, f: 23, v: .74, vs: .82 },
+  { nome: 'PENTE DE RAIO', curto: 'PENTE', aura: '#ffd84a', kn: 'Risca-Faísca', kc: 4, txt: 'Lâmina com dentes de pente. A mais rápida; atravessa a arena num raio.', esp: { alc: 2.3, d: 11, f: 23, v: .74, vs: .92 },
     k(p) { const a = [p.x, p.z]; golpe(p, 'dash', .22); SFX.espada(); SFX.magia(); linha(p, 6.5, 1, 38, { ky: 5, emp: 3, forte: true }); [p.x, p.z] = fr(p, 6.5); dentro(p); p.inv = Math.max(p.inv, .45); const b = [p.x, p.z]; efeito(.4, () => {}, k => { for (let i = 0; i < 9; i++) { const q = i / 8, w = Math.sin(i * 2.7 + J.quadro) * .35; D(M.gema, N(I, lerp(a[0], b[0], q) + w, 1 + Math.cos(i * 3) * .3, lerp(a[1], b[1], q) - w, i, i * 2, 0, .16, .7 * (1 - k), .16), i % 2 ? '#fff6b0' : '#ffd84a', 2, 0, 1 - k); } }); },
   },
-  { nome: 'ESPINHO DE ROSEIRA', curto: 'ROSEIRA', aura: '#ff6f91', kn: 'Mil Alfinetadas', kc: 5.5, txt: 'Fina e comprida. Cada estocada do poder devolve um pouco de vida.', esp: { alc: 3, d: 13, f: 26, v: .86, vs: .87 },
+  { nome: 'ESPINHO DE ROSEIRA', curto: 'ROSEIRA', aura: '#ff6f91', kn: 'Mil Alfinetadas', kc: 5.5, txt: 'Fina e comprida. Cada estocada do poder devolve um pouco de vida.', esp: { alc: 3, d: 13, f: 26, v: .86, vs: .9 },
     k(p) { golpe(p, 'soco1', .75); efeito(.75, marca(seq(8, .06, .9), i => { const f = i === 7; SFX.espada(); const n = area(p.x, p.z, 3.7, f ? 16 : 5, { yaw: p.yaw, ang: .5, emp: f ? 7 : 0, ky: f ? 4 : .3, forte: f }); if (n) curar(p, .005 * Math.min(n, 2)); }), k => { for (let i = 0; i < 5; i++) { const q = (k * 9 + i / 5) % 1, [x, z] = fr(p, 1 + q * 2.6, Math.sin(i * 2.6 + k * 30) * .55); D(M.cone, N(I, x, 1 + Math.cos(i * 4 + k * 20) * .4, z, Math.PI / 2, p.yaw, 0, .07, 1.1, .07), i % 2 ? '#ff6f91' : '#ffe3ea', 1.2, .5, 1 - q * .6); } }); },
   },
   { nome: 'LUA DE LATA', curto: 'LUA', aura: '#a9c4e8', kn: 'Vai e Volta', kc: 5, txt: 'Meia-lua de metal. Você arremessa e ela volta, acertando duas vezes.', esp: { alc: 2.6, d: 17, f: 34, v: .95, vs: .74 },
@@ -655,22 +655,66 @@ function acao(p, i) {
   if (!p.arma) return PODERES[p.kit[i]]; const A = PODERES[p.arma], g1 = i ? GOLPE_E[A.mais[i - 1]] : null;
   return { aura: A.aura, curto: g1 ? g1.curto : A.curto, kn: g1 ? g1.nome : A.kn, kc: Math.round((g1 ? g1.kc * RECARGA_MAGIA * A.esp.v : A.kc) * 10) / 10, k(q) { q.qd = 58; if (g1) g1.fn(q, A.esp, A.aura); else A.k(q); } };
 }
-/* supremo da espada: quatro cópias da lâmina atacam uma a uma e se juntam numa espada gigante */
-const FUSAO = {
-  un: 'QUATRO CORTES EM UM', aura: '#ffd23c',
-  u(p) {
-    ult(p, 2.7); const x = J.cx, z = J.cz, arma = p.arma, cor = PODERES[arma].aura;
-    efeito(2.6, marca([.1, .24, .38, .52, .8], i => {
-      if (i < 4) { p.poseFixa = i % 2 ? 'cima' : 'corte'; J.treme = .35; SFX.espada(); tudo(24, { ky: 1.5 }); anel(x, .2 + i * .3, z, 13, i % 2 ? '#ffffff' : cor, .5); for (let k = 0; k < 4; k++) J.part.push({ x, y: 1.1, z, yaw: i * .8 + k * 1.57, inc: 0, t: 0, vida: .35, cor, tam: 7, m: 'corte' }); return; }
-      J.flash = 1.2; J.treme = 1; p.poseFixa = 'baque'; SFX.forte(); SFX.ult(); for (let k = 0; k < 4; k++) { anel(x, .2 + k * .4, z, 9 + k * 3, k % 2 ? '#ffffff' : cor, .7); cisco(x, 2, z, k % 2 ? '#ffffff' : cor, 12, 15); } tudo(84, { ky: 8, forte: true });
+/* ---------- O especial de cada lâmina: passo da lógica primeiro, desenho depois ---------- */
+const final = (p, dano, cor, o = {}) => { J.flash = 1; J.treme = 1; p.poseFixa = 'baque'; SFX.forte(); SFX.ult(); for (let i = 0; i < 3; i++) anel(J.cx, .2 + i * .4, J.cz, 9 + i * 4, i % 2 ? '#ffffff' : cor, .7); cisco(J.cx, 2, J.cz, cor, 22, 15); tudo(dano, { ky: 8, forte: true, ...o }); };
+const penumbra = (k, f) => { J.escuro = Math.max(J.escuro, f * some(k)); };
+const ESPECIAIS = [
+  { un: 'ARRAIA GIGANTE', u(p) { // uma arraia de lâminas cruza a arena três vezes
+    ult(p, 2.7); const x = J.cx, z = J.cz, voo = k => { const n = Math.min(2, k / .29 | 0), q = clamp((k - n * .29) / .29, 0, 1), a = .5 + n * 2.1, d = lerp(-15, 15, q); return [x + Math.sin(a) * d, z + Math.cos(a) * d, a, q]; };
+    efeito(2.6, marca([.1, .19, .39, .48, .68, .77, .89], i => { if (i === 6) return final(p, 74, '#3fc7b5'); SFX.espada(); SFX.vento(); J.treme = .3; p.poseFixa = i % 2 ? 'cima' : 'corte'; tudo(18, { ky: 1.5 }); }), k => {
+      penumbra(k, .35); if (k > .87) return; const [X, Z, a, q] = voo(k), y = 2.6 - Math.sin(q * Math.PI) * 1.1, m = N(I, X, y, Z, 0, a, Math.sin(k * 20) * .12, 1.7);
+      D(M.gema, N(m, 0, 0, 0, 0, 0, 0, .85, .34, 1.35), '#235f66'); D(M.gema, N(m, 0, .12, .1, 0, 0, 0, .55, .3, 1), '#3fc7b5', .3);
+      for (const s of [-1, 1]) { let w = N(m, s * .45, 0, .1); for (let i = 0; i < 5; i++) { w = N(w, 0, 0, 0, 0, 0, s * Math.sin(k * 34 - i * .7) * .2); D(M.gema, N(w, s * .28, 0, -i * .1, 0, s * .25, 0, .42, .09, 1.05 - i * .17), i % 2 ? '#8fe8da' : '#3fc7b5', .3); w = N(w, s * .46, 0, 0); } D(M.gema, N(m, s * .26, .3, .8, 0, 0, 0, .11), '#fff6e3', 1.5); }
+      let t = N(m, 0, 0, -1.2, -Math.PI / 2); for (let i = 0; i < 7; i++) { D(M.gema, N(t, 0, .25, 0, 0, 0, 0, .17 - i * .02, .32, .06), i % 2 ? '#8fe8da' : '#235f66', .3); t = N(t, 0, .42, 0, 0, 0, Math.sin(k * 26 - i) * .2); }
+      for (let i = 1; i < 6; i++) D(M.corte, N(I, X - Math.sin(a) * i * 1.3, y - .3, Z - Math.cos(a) * i * 1.3, 0, a, 0, 2.6 - i * .3), i % 2 ? '#ffffff' : '#3fc7b5', 1.3, 0, .6 - i * .1);
+    }); } },
+  { un: 'CASA ABAIXO', u(p) { // os tijolos montam uma casa no ar, e ela cai
+    ult(p, 2.8); const x = J.cx, z = J.cz, casa = (y, r, n) => { for (let i = 0; i < n; i++) { const l = i / 12 | 0, c = i % 12, f = c / 3 | 0, u = c % 3 - 1 + (l % 2 ? .25 : -.05), b = f * Math.PI / 2, e = Math.max(0, 1 - (n - i) / 6) * 3; D(M.cubo, N(I, x + Math.cos(b) * (1.75 + e) - Math.sin(b) * u * 1.15, y + .35 + l * .72, z + Math.sin(b) * (1.75 + e) + Math.cos(b) * u * 1.15, 0, -b + r, 0, .5, .66, 1.1), i % 3 ? '#c2553a' : '#e0693f'); } };
+    efeito(2.7, marca([.1, .23, .36, .49, .8], i => { if (i < 4) { SFX.forte(); J.treme = .5; p.poseFixa = i % 2 ? 'baque' : 'cima'; anel(x, .15, z, 11, '#e0693f', .45); poeira(x, z, 8); return tudo(20, { ky: 2.5 }); } poeira(x, z, 22); final(p, 104, '#e0693f'); cisco(x, 2, z, '#c2553a', 24, 14, { luz: .1, tam: .28, m: 'cubo' }); }), k => {
+      penumbra(k, .3); if (k < .8) { const q = clamp((k - .7) / .1, 0, 1), y = lerp(2 + clamp((k - .55) * 8, 0, 1) * .8, 0, q * q), n = Math.min(48, Math.floor(k / .6 * 48)); casa(y, 0, n); if (k > .6) { D(M.pir, N(I, x, y + 3, z, 0, Math.PI / 4, 0, 3.3, 2.1 * clamp((k - .6) * 20, 0, 1), 3.3), '#7a3a2a'); D(M.cubo, N(I, x + 1.1, y + 4.2, z, 0, 0, 0, .5, 1.3, .5), '#5a6268'); } D(M.disco, N(I, x, .05, z, 0, 0, 0, 3 * clamp(k * 2, 0, 1)), INK, 1, 0, .35); }
+      else for (let i = 0; i < 20; i++) { const q = (k - .8) / .2, b = i * 2.4, d = 1 + q * (4 + i % 5 * 1.5); D(M.cubo, N(I, x + Math.cos(b) * d, Math.max(.2, Math.sin(q * Math.PI) * (1 + i % 4)), z + Math.sin(b) * d, i + q * 6, b, i, .5, .6, .9), i % 3 ? '#c2553a' : '#e0693f'); }
+    }); } },
+  { un: 'ZIGUE-ZAGUE', u(p) { // atravessa todos correndo; os riscos só cortam no fim
+    ult(p, 2.5, 'dash'); const pts = [[p.x, p.z]];
+    efeito(2.4, marca([...seq(9, .06, .62), .82], i => {
+      if (i === 9) { p.poseFixa = 'corte'; return final(p, 78, '#ffd84a'); }
+      const v = alvos(p), e = v.length ? v[i % v.length] : null, a = i * 2.51 + .4, r = e ? 3 + e.r : 7, q = { x: (e ? e.x : J.cx) + Math.cos(a) * r, z: (e ? e.z : J.cz) + Math.sin(a) * r }; dentro(q); p.yaw = Math.atan2(q.x - p.x, q.z - p.z); p.x = q.x; p.z = q.z; pts.push([q.x, q.z]); SFX.espada(); J.treme = .2; tudo(12, { ky: .6 }); cisco(q.x, 1, q.z, '#fff6b0', 5, 7);
     }), k => {
-      J.escuro = Math.max(J.escuro, .45 * some(k)); const q = clamp((k - .55) / .2, 0, 1), r = lerp(5.2, 0, q * q), y = lerp(1.2, 6.5, q);
-      if (k < .77) for (let i = 0; i < 4; i++) { const b = k * 9 + i * 1.571, a = Math.min(1, k * 9), X = x + Math.cos(b) * r, Z = z + Math.sin(b) * r; desEspada(arma, N(I, X, y, Z, .5, -b, k * 14, 1.9 * a)); D(M.corte, N(I, X, y, Z, 0, -b, 0, 1.9 * a), cor, 1.3, 0, .55); }
-      if (k > .6) { const d = clamp((k - .72) / .08, 0, 1), h = lerp(10, 5.2, d * d), a = Math.min(1, (k - .6) * 9, (1 - k) * 8); desEspada(arma, N(I, x, h, z, 0, k < .78 ? k * 20 : 15.6, Math.PI, 4.2 * a)); for (let i = 0; i < 3; i++) D(M.anel, N(I, x, h - 1.4 - i * 1.1, z, 0, 0, 0, (1.5 - i * .25) * a), i % 2 ? '#ffffff' : cor, 1.4, 0, .85); }
-    });
-  }
-};
-const supremoDe = p => p.arma ? FUSAO : PODERES[p.kit[p.slot]];
+      penumbra(k, .4); const f = k > .82 ? 1 - (k - .82) / .18 : 1, g1 = k > .72 && k < .82 ? 1 + (k - .72) * 14 : 1;
+      for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, d] = pts[i], L = Math.hypot(c - a, d - b), yw = Math.atan2(c - a, d - b); if (L < .1) continue; D(M.cubo, N(I, (a + c) / 2, 1.05, (b + d) / 2, 0, yw, 0, .1 * g1 * f, .1 * g1 * f, L), i % 2 ? '#fff6b0' : '#ffd84a', 2, 0); for (let j = 1; j < 6; j++) D(M.pir, N(I, lerp(a, c, j / 6), 1.05, lerp(b, d, j / 6), 0, yw, 0, .06, .55 * g1 * f, .16), '#ffd84a', 1.4, 0); }
+    }); } },
+  { un: 'ROSEIRAL DE AGULHAS', u(p) { // anéis de espinhos sobem do chão; devolve vida
+    ult(p, 2.7, 'baque'); const x = J.cx, z = J.cz;
+    efeito(2.6, marca([.08, .2, .32, .44, .56, .84], i => { if (i === 5) { curar(p, .14); return final(p, 72, '#ff6f91'); } SFX.espada(); J.treme = .3; anel(x, .15, z, 3 + i * 2.6, '#ff6f91', .4); tudo(21, { ky: 2 }); }), k => {
+      penumbra(k, .3); const s = k > .84 ? 1 - (k - .84) / .16 : 1, fe = clamp((k - .62) / .2, 0, 1);
+      for (let l = 0; l < 5; l++) { const q = clamp((k - .08 - l * .12) * 12, 0, 1), n = 6 + l * 4, r = 1.6 + l * 2; if (q) for (let i = 0; i < n; i++) { const b = i / n * TAU + l * .4; D(M.cone, N(I, x + Math.cos(b) * r, -.1, z + Math.sin(b) * r, Math.sin(b) * -.35 * (1 - fe * 2), 0, Math.cos(b) * .35 * (1 - fe * 2), .13, (1.8 + (i + l) % 3 * .6) * q * s, .13), i % 3 ? '#ff6f91' : '#ffe3ea', .5); } }
+      if (k > .3) { const a = clamp((k - .3) * 4, 0, 1) * s; for (let i = 0; i < 15; i++) { const c = i / 5 | 0, b = i * 1.257 + c * .6 + k * 2, ab = lerp(1.1, .25, fe) - c * .2; D(M.gema, N(I, x + Math.cos(b) * (1.3 - c * .4) * a, 4 + c * .2, z + Math.sin(b) * (1.3 - c * .4) * a, Math.sin(b) * ab, -b, -Math.cos(b) * ab, .2 * a, 1.25 * a, .75 * a), c % 2 ? '#ffb3c6' : '#ff6f91', .4); } }
+    }); } },
+  { un: 'LUA CHEIA', u(p) { // oito meias-luas giram, fecham um disco e ele desce serrando
+    ult(p, 2.7); const x = J.cx, z = J.cz;
+    efeito(2.6, marca([.12, .22, .32, .42, .72, .78, .88], i => { if (i === 6) return final(p, 70, '#a9c4e8'); SFX.espada(); J.treme = i > 3 ? .5 : .25; p.poseFixa = i % 2 ? 'cima' : 'corte'; tudo(i > 3 ? 22 : 17, { ky: 1.2 }); }), k => {
+      penumbra(k, .5); const s = k > .88 ? Math.max(0, 1 - (k - .88) * 9) : 1, f = clamp((k - .45) / .15, 0, 1), y = k < .6 ? lerp(1.1, 6, f) : lerp(6, 1, clamp((k - .62) / .1, 0, 1)), r = lerp(4 + Math.sin(k * 12) * 2.5, 1.5, f);
+      for (let i = 0; i < 8; i++) { const b = i / 8 * TAU + k * 22, m = N(I, x + Math.cos(b) * r * s, y, z + Math.sin(b) * r * s, 0, -b, 0, 1.9 * Math.min(1, k * 9) * s); for (let j = 0; j < 9; j++) { const a = -1.25 + j * .3125; D(M.cubo, N(m, Math.cos(a) * .55, 0, Math.sin(a) * .7, 0, -a, 0, .32 - Math.abs(j - 4) * .06, .06, .26), j % 2 ? '#dfeaff' : '#a9c4e8', .3); } }
+      if (f > .3) { D(M.disco, N(I, x, y + .03, z, 0, 0, 0, 2.9 * f * s), '#dfeaff', 1.4, 0, .85); for (let i = 0; i < 5; i++) D(M.disco, N(I, x + Math.cos(i * 2.2 + k * 22) * 1.5 * s, y + .06, z + Math.sin(i * 2.2 + k * 22) * 1.5 * s, 0, 0, 0, (.25 + i % 3 * .15) * f * s), '#a9c4e8', 1, 0, .9); D(M.anel, N(I, x, y, z, 0, 0, 0, 3.8 * f * s), '#ffffff', 2, 0, .8); }
+    }); } },
+  { un: 'FESTA DAS LANTERNAS', u(p) { // lanternas de vidro descem e estouram, e a maior vem por último
+    ult(p, 2.8); const x = J.cx, z = J.cz, L = Array.from({ length: 7 }, (_, i) => { const v = alvos(p), e = i < v.length ? v[i] : null; return e ? [e.x, e.z] : [x + Math.cos(i * 2.4) * (2.5 + i * .8), z + Math.sin(i * 2.4) * (2.5 + i * .8)]; });
+    const lanterna = (X, y, Z, t, i) => { const m = N(I, X, y, Z, Math.sin(J.t * 3 + i) * .12, i, Math.cos(J.t * 3 + i) * .12, t); D(M.cil, N(m, 0, .62, 0, 0, 0, 0, .42, .12, .42), '#8a5a2c'); D(M.cil, N(m, 0, -.62, 0, 0, 0, 0, .42, .12, .42), '#8a5a2c'); D(M.gema, N(m, 0, 0, 0, 0, 0, 0, .28, .48, .28), '#ffe88a', 2, 0); D(M.esf, N(m, 0, 0, 0, 0, 0, 0, .55, .62, .55), i % 2 ? '#ff9a3d' : '#ffb45c', 1.4, 0, .5); for (let j = 0; j < 4; j++) D(M.cil, N(m, Math.cos(j * 1.57) * .5, 0, Math.sin(j * 1.57) * .5, 0, 0, 0, .04, 1.2, .04), '#8a5a2c'); D(M.toro, N(m, 0, .8, 0, Math.PI / 2, 0, 0, .15), '#8a5a2c'); };
+    efeito(2.7, marca([...seq(7, .22, .64), .86], i => { if (i === 7) return final(p, 74, '#ff9a3d', { fn: e => queimar(p, e) }); const [a, b] = L[i]; SFX.golpe(); J.treme = .3; clarao(a, .8, b, 1.8, '#ffb45c'); cisco(a, .8, b, '#ffe88a', 9, 9); tudo(15, { ky: 1 }); }), k => {
+      penumbra(k, .55); L.forEach(([a, b], i) => { const h = .22 + i * .07; if (k < h) lanterna(a, lerp(8, .8, clamp(k / h, 0, 1) ** 1.6), b, 1 * Math.min(1, k * 10), i); });
+      if (k > .5 && k < .87) lanterna(x, lerp(4.6, 1.7, clamp((k - .62) / .24, 0, 1) ** 2), z, 2.4 * clamp((k - .5) * 9, 0, 1), 0); if (k > .86) for (let i = 0; i < 16; i++) { const q = (k - .86) / .14, b = i / 16 * TAU, d = 1 + q * 8; D(M.gema, N(I, x + Math.cos(b) * d, 1 + Math.sin(q * Math.PI) * 2, z + Math.sin(b) * d, i, b, 0, .16, .7 * (1 - q), .16), i % 2 ? '#ffe88a' : '#ff9a3d', 2, 0); }
+    }); } },
+  { un: 'NINGUÉM VIU', u(p) { // tudo escurece, ela passa pelas costas de cada um e as penas caem juntas
+    ult(p, 2.6, 'corte'); const mk = [];
+    efeito(2.5, marca([...seq(8, .14, .63), .84], i => {
+      if (i === 8) return final(p, 86, '#a884e0'); const v = alvos(p), e = v.length ? v[i % v.length] : null; papel(p.x, 1, p.z, '#2a2233', 5); if (e) { const a = e.yaw + (i % 2 ? .7 : -.7); p.x = e.x - Math.sin(a) * (e.r + 1); p.z = e.z - Math.cos(a) * (e.r + 1); p.yaw = a; dentro(p); mk.push([e, i]); corte(p, 2, i % 2 ? '#ffffff' : '#a884e0', 1.1, i % 2 ? .6 : -.6); } SFX.espada(); tudo(12, { ky: .4 });
+    }), k => {
+      penumbra(k, .78); const q = clamp((k - .74) / .1, 0, 1); if (k < .86) mk.forEach(([e, i]) => { if (e.morto) return; const b = i * 2.4, r = e.r + .5, y = lerp(e.y + e.alt + 1.6 + Math.sin(J.t * 5 + i) * .12, e.y + e.alt * .5, q * q); desEspada(NMAG + 6, N(I, e.x + Math.cos(b) * r * (1 - q), y, e.z + Math.sin(b) * r * (1 - q), Math.PI, b, 0, 1.25)); });
+      if (k > .84) for (let i = 0; i < 24; i++) { const g1 = (k - .84) / .16, b = i * 2.4, d = 1 + i % 6 * 1.2 + g1 * 2; D(M.gema, N(I, J.cx + Math.cos(b) * d, 3.5 - g1 * 3 + i % 4 * .5, J.cz + Math.sin(b) * d, b, g1 * 4 + i, .8, .12, .42, .03), i % 3 ? '#4a3a66' : '#c9a4ff', .5); }
+    }); } }
+];
+ESPECIAIS.forEach((e, i) => Object.assign(PODERES[NMAG + i], e));
+const supremoDe = p => PODERES[p.arma || p.kit[p.slot]];
 
 /* ============================ JOGADORES ============================ */
 function novoJogador(i) { let forca; const vs = J.modo === 'versus', arma = J.armas[i] || 0, kit = arma ? [arma, arma, arma, arma] : J.kits[i].slice(), cpu = J.n > 1 && i > 0 && ehCPU(i); forca = vs ? .95 * (arma ? PODERES[arma].esp.vs : 1) : (cpu ? FORCA_ALIADO : .85) * (arma ? ESPADA_FORCA : 1); const nv = vs ? 0 : NIVEIS(J.onda + 1); forca *= 1.075 ** nv; return { h: true, nv, i, arma, kit, skin: NET.jogo ? J.skins[i] || PRONTAS[i] : skinDe(i), slot: 0, cpu, nome: 'NINA ' + (i + 1), aura: PODERES[kit[0]].aura, forcaBase: forca, forca, vidaMax: VIDA_JOGADOR + nv * 8, r: .45, alt: 1.9, en: 0, combo: 0, comboT: 0, seq: 0, seqT: 0, pose: POSE.guarda.slice(), fase: 0, ...inicio(i) }; }
@@ -1119,7 +1163,7 @@ function tela2D() {
     for (let j = 0; j < J.n; j++) {
       const lw = larguraCol(), x = colX(j), x0 = x - lw / 2, cpu = j > 0 && ehCPU(j), nm = nomes(j), kit = J.kits[j], [ini, fimL] = faixa(j), modoE = ini > 0; g.fillStyle = 'rgba(27,20,32,.86)'; g.fillRect(x0, 322, lw, 372); g.fillStyle = CORJ[j]; g.fillRect(x0, 322, lw, 34); escrever((J.n > 1 ? 'J' : 'JOGADOR ') + (j + 1) + (cpu ? ' CPU' : ''), x0 + 12, 348, 24, INK, 'left'); escrever(j ? (j === 3 && !PAD.de[3] && !temTeclas(3) ? 'controle ou OPÇÕES' : `[${j + 1}] ${cpu ? 'jogar' : 'pôr CPU'}`) : modoE ? '' : `${kit.length}/4`, x0 + lw - 12, 346, 16, INK, 'right');
       if (!cpu || J.n < 3) { poli([x - 58, 326, x + 62, 326, x + 58, 352, x - 62, 352], INK, 0); escrever(modoE ? '◀ ESPADA ▶' : '◀ MAGIAS ▶', x, 346, 17, CORJ[j]); }
-      if (modoE) { const q = PODERES[J.pods[j]], at = [q.kn, ...q.mais.map(m => GOLPE_E[m].nome)]; let y = 362 + (fimL - ini) * 21 + 26; escrever(at.slice(0, 2).join(' / '), x0 + 14, y - 4, 16, q.aura, 'left', 0, 0, lw - 26); escrever(at.slice(2).join(' / '), x0 + 14, y + 16, 16, q.aura, 'left', 0, 0, lw - 26); escrever('Supremo: ' + FUSAO.un, x0 + 14, y + 36, 14, '#fff', 'left', 0, 0, lw - 26); y += 10; const pal = q.txt.split(' '); let l = ''; y += 48; g.font = "14px 'Segoe UI',sans-serif"; g.fillStyle = '#d8cbdc'; g.textAlign = 'left'; for (const w of [...pal, null]) { if (w === null || g.measureText(l + w).width > lw - 28) { g.fillText(l, x0 + 14, y); y += 18; l = ''; } if (w) l += w + ' '; } }
+      if (modoE) { const q = PODERES[J.pods[j]], at = [q.kn, ...q.mais.map(m => GOLPE_E[m].nome)]; let y = 362 + (fimL - ini) * 21 + 26; escrever(at.slice(0, 2).join(' / '), x0 + 14, y - 4, 16, q.aura, 'left', 0, 0, lw - 26); escrever(at.slice(2).join(' / '), x0 + 14, y + 16, 16, q.aura, 'left', 0, 0, lw - 26); escrever('Especial: ' + q.un, x0 + 14, y + 36, 14, '#fff', 'left', 0, 0, lw - 26); y += 10; const pal = q.txt.split(' '); let l = ''; y += 48; g.font = "14px 'Segoe UI',sans-serif"; g.fillStyle = '#d8cbdc'; g.textAlign = 'left'; for (const w of [...pal, null]) { if (w === null || g.measureText(l + w).width > lw - 28) { g.fillText(l, x0 + 14, y); y += 18; l = ''; } if (w) l += w + ' '; } }
       PODERES.slice(ini, fimL).forEach((q, li) => { const i = ini + li, y = 362 + li * 21, s = J.pods[j] === i && !cpu, n = modoE ? (J.armas[j] === i ? 0 : -1) : kit.indexOf(i); if (s) { g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x0 + 4, y, lw - 8, 21); } oval(x0 + 18, y + 11, 7, n >= 0 ? q.aura : '#3a3042', 1.5); if (n >= 0) escrever(modoE ? '✓' : n + 1, x0 + 18, y + 16, 13, INK); escrever(q.nome, x0 + 34, y + 17, 17, n >= 0 ? q.aura : s ? '#fff' : '#b9adbd', 'left'); });
       if (cpu) { escrever('PRONTA', x, 680, 24, '#8cf08a'); continue; } poli([x0 + 8, 641, x0 + lw - 8, 641, x0 + lw - 8, 687, x0 + 8, 687], J.prontos[j] ? '#8cf08a' : '#3a3042', 0); escrever(J.prontos[j] ? 'PRONTA!' : `${nm.soco} pega/tira    ${nm.pulo} pronta`, x, 671, 21, J.prontos[j] ? INK : '#fff', 'center', 0, 0, lw - 30);
     }
@@ -1149,7 +1193,7 @@ requestAnimationFrame(quadro);
    Conexão direta (WebRTC) entre os jogadores. O dono da sala junta os
    comandos de todos e envia quadro a quadro; cada computador roda a mesma
    luta com o mesmo sorteio. Uma conferência periódica corrige diferenças. */
-const VERSAO = 'qm3d-14', LINK = 'https://leonardo-prado-aot.github.io/quebra-monstro-3d/', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+const VERSAO = 'qm3d-15', LINK = 'https://leonardo-prado-aot.github.io/quebra-monstro-3d/', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 const GOLPES = ACOES.slice(4);
 Object.assign(NET, { papel: null, eu: 0, desenho: 0, sem: 1, ap: new Set(), fila: [], cmds: [], f: 0, hash: null, hashes: {}, bits: 0, eixo: [0, 0], acum: 0, conv: [], correio: null, cod: '', casa: null, tipo: 0, cpus: 0, ocupado: false, erro: false, ping: 0, ultimo: 0, sala: null, msg: '', codigo: '', salvo: null });
 /* na rede o kit vai junto: [espada] ou [magias...] */
@@ -1317,7 +1361,7 @@ function escolheArma(k, muda) {
   const { arma, el: es } = separa(k); if (arma) MENU.espada = arma; else if (es.length) MENU.magias = es.slice();
   const abas = el('div', { className: 'duas modo' }, bot('MAGIAS: escolha 4', () => { if (arma) muda(MENU.magias.slice()); }, arma ? '' : 'sim'), bot('ESPADA: escolha 1', () => { if (!arma) { SFX.espada(); muda([MENU.espada || NMAG]); } }, arma ? 'sim' : ''));
   if (!arma) return el('div', {}, abas, el('div', { className: 'pod' }, ...PODERES.slice(0, NMAG).map((q, i) => bot(el('span', {}, q.nome, el('small', {}, q.kn)), () => { const n = es.slice(), p = n.indexOf(i); if (p >= 0) { if (n.length > 1) n.splice(p, 1); } else if (n.length < 4) n.push(i); else return SFX.dor(); SFX.golpe(); muda(n); }, es.includes(i) ? 'sim' : ''))));
-  return el('div', {}, abas, el('p', {}, 'A espada não usa magia nem elemento: são 4 ataques de lâmina, e o supremo junta os 4.'), el('div', { className: 'espadas' }, ...PODERES.slice(NMAG).map((q, i) => { const n = NMAG + i; return el('button', { type: 'button', className: arma === n ? 'sim' : '', 'aria-pressed': arma === n, style: `--c:${q.aura}`, onclick: () => { SFX.espada(); muda([n]); } }, el('b', {}, q.nome), el('span', {}, q.txt), el('small', {}, [q.kn, ...q.mais.map(m => GOLPE_E[m].nome)].join(', '))); })));
+  return el('div', {}, abas, el('p', {}, 'A espada não usa magia nem elemento: são 4 ataques de lâmina e um especial que só ela tem.'), el('div', { className: 'espadas' }, ...PODERES.slice(NMAG).map((q, i) => { const n = NMAG + i; return el('button', { type: 'button', className: arma === n ? 'sim' : '', 'aria-pressed': arma === n, style: `--c:${q.aura}`, onclick: () => { SFX.espada(); muda([n]); } }, el('b', {}, q.nome), el('span', {}, q.txt), el('small', {}, [q.kn, ...q.mais.map(m => GOLPE_E[m].nome)].join(', ') + '. Especial: ' + q.un)); })));
 }
 function campoPoderes() {
   const k = meuKit(), { arma, el: es } = separa(k); return el('details', { open: verPod, ontoggle: e => { verPod = e.target.open; } }, el('summary', {}, arma ? 'Minha espada: ' + PODERES[arma].nome : 'Minhas magias: ' + es.map(n => PODERES[n].curto).join(', ')), escolheArma(k, n => { CFG.kitRede = n; salvarCFG(); if (NET.papel === 'convidado') enviar(NET.casa, { t: 'kit', kit: n }); desPainel(); }));
