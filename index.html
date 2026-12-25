@@ -17,15 +17,15 @@
   #painel{touch-action:pan-y;overscroll-behavior:contain} #painel button,#painel input,#painel select{touch-action:manipulation} #painel header{position:sticky;top:-18px;margin:-18px -22px 0;padding:12px 22px 8px;background:#241a28;z-index:1}
   #painel .quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} @media(pointer:coarse){#painel button,#painel select{min-height:44px} #painel .pod button{font-size:15px;padding:8px 12px}}
   #toque{--u:min(1vh,.62vw);position:fixed;inset:0;pointer-events:none;font-family:Impact,'Arial Black',sans-serif}
-  #zona{position:absolute;left:0;top:24%;bottom:0;width:44%;pointer-events:auto;touch-action:none}
+  #zona{position:absolute;left:0;top:18%;bottom:0;width:46%;pointer-events:auto;touch-action:none}
   #alavanca{position:absolute;left:calc(env(safe-area-inset-left) + 24*var(--u));top:auto;bottom:calc(8*var(--u));width:34vmin;height:34vmin;width:calc(34*var(--u));height:calc(34*var(--u));margin-left:calc(-17*var(--u));border-radius:50%;background:rgba(20,17,15,.28);border:3px solid rgba(255,246,227,.4);box-sizing:border-box;display:grid;place-items:center;pointer-events:none;opacity:.6} #alavanca.on{opacity:1;margin-top:calc(-17*var(--u))}
   #alavanca i{width:44%;height:44%;border-radius:50%;background:#ffd23c;border:3px solid #1b1420}
   #dedos{position:absolute;right:calc(env(safe-area-inset-right) + 3*var(--u));bottom:calc(env(safe-area-inset-bottom)*.5 + 3*var(--u));width:0;height:0}
   .bt{--cor:#fff6e3;--falta:0deg;position:absolute;pointer-events:auto;touch-action:none;box-sizing:border-box;border-radius:50%;border:3px solid #1b1420;padding:0;display:grid;place-items:center;width:var(--t);height:var(--t);background:conic-gradient(rgba(20,17,15,.72) var(--falta),transparent 0),var(--cor);opacity:.82;color:#1b1420;font:calc(3*var(--u))/1.05 Impact,'Arial Black',sans-serif;overflow:hidden}
   .bt:hover{background:conic-gradient(rgba(20,17,15,.72) var(--falta),transparent 0),var(--cor)} .bt span{padding:0 4%;text-align:center;pointer-events:none} .bt.on{transform:scale(.9);opacity:1}
-  .bt-soco{--t:calc(25*var(--u));--cor:#ffd23c;right:0;bottom:0;font-size:calc(4.6*var(--u))} .bt-pulo{--t:calc(18*var(--u));right:calc(27*var(--u));bottom:0;font-size:calc(3.4*var(--u))} .bt-dash{--t:calc(16*var(--u));right:calc(47*var(--u));bottom:0}
-  .bt-k{--t:calc(18*var(--u));right:calc(23*var(--u));bottom:calc(20*var(--u))} .bt-l{--t:calc(18*var(--u));right:calc(5*var(--u));bottom:calc(27.5*var(--u))} .bt-troca{--t:calc(14*var(--u));right:calc(43*var(--u));bottom:calc(19*var(--u));--cor:#cbbfd0;font-size:calc(2.8*var(--u))}
-  .bt-ult{--t:calc(17*var(--u));right:calc(23*var(--u));bottom:calc(41*var(--u));--cor:#ff7a5e} .bt-ult.cheio{animation:brilha .5s infinite alternate;opacity:1} @keyframes brilha{to{box-shadow:0 0 0 6px #ffd23c}}
+  .bt-soco{--t:calc(25*var(--u));--cor:#ffd23c;right:0;bottom:0;font-size:calc(4.6*var(--u))} .bt-pulo{--t:calc(17*var(--u));right:calc(45*var(--u));bottom:calc(5*var(--u));font-size:calc(3.3*var(--u))} .bt-dash{--t:calc(15*var(--u));right:calc(55*var(--u));bottom:calc(21.5*var(--u));font-size:calc(2.8*var(--u))}
+  .bt-m1{--t:calc(17*var(--u));right:calc(26.8*var(--u));bottom:calc(7.2*var(--u))} .bt-m2{--t:calc(17*var(--u));right:calc(18.2*var(--u));bottom:calc(22.1*var(--u))} .bt-m3{--t:calc(17*var(--u));right:calc(1.6*var(--u));bottom:calc(26.9*var(--u))} .bt-m4{--t:calc(17*var(--u));right:calc(36.3*var(--u));bottom:calc(22.8*var(--u))}
+  .bt-ult{--t:calc(17*var(--u));right:calc(4*var(--u));bottom:calc(46*var(--u));--cor:#ff7a5e} .bt-ult.cheio{animation:brilha .5s infinite alternate;opacity:1} @keyframes brilha{to{box-shadow:0 0 0 6px #ffd23c}}
   #contexto{position:fixed;display:flex;gap:12px;font:700 18px 'Segoe UI',system-ui,sans-serif;color:#fff6e3} #contexto:empty{display:none} #contexto button{min-height:48px;padding:8px 20px} #contexto .forte{background:#ffd23c;color:#1b1420}
   #contexto.jogo,#contexto.filme{right:calc(env(safe-area-inset-right) + 12px);top:19vh} #contexto.jogo button{width:48px;padding:0;opacity:.85} #contexto.pausa,#contexto.fim{left:0;right:0;justify-content:center;top:66vh}
   #girar{position:fixed;inset:0;display:grid;place-content:center;gap:8px;text-align:center;background:#241a28;color:#fff6e3;font:17px 'Segoe UI',system-ui,sans-serif;padding:24px} #girar b{font:34px Impact,'Arial Black',sans-serif;color:#ffd23c}
@@ -50,6 +50,7 @@
   #painel .vagas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:8px} #painel .vagas li{display:flex;align-items:center;gap:10px;background:#33263a;border-left:0;min-height:52px;padding:0 10px 0 0} #painel .vagas b{align-self:stretch;display:grid;place-items:center;width:50px;background:var(--c);color:#1b1420;font:22px Impact,'Arial Black',sans-serif} #painel .vagas .nm{font-weight:700;overflow-wrap:anywhere} #painel .vagas small{flex:1;color:#cbbfd0} #painel .vago b{opacity:.35} #painel .vago .nm{color:#a99cae;font-weight:400}
   #painel summary{cursor:pointer;padding:8px 0;font-weight:600} #painel .modo button{padding:12px}
   #painel .espera{text-align:center;padding:26px 0;font-size:20px} #painel .roda{width:44px;height:44px;margin:auto;border:6px solid #51445a;border-top-color:#ffd23c;border-radius:50%;animation:gira 1s linear infinite} @keyframes gira{to{transform:rotate(1turn)}} @media(prefers-reduced-motion:reduce){#painel .roda{animation-duration:4s}}
+  #painel .pod small{display:block;font-weight:400;font-size:12px;opacity:.8} .bt[hidden]{display:none}
   #painel table{border-collapse:collapse;width:100%;margin:8px 0} #painel td,#painel th{text-align:left;padding:3px 8px 3px 0} #painel td button{padding:3px 11px;min-width:80px}
 </style>
 </head>
@@ -79,6 +80,7 @@ try { const c = JSON.parse(localStorage.getItem('qm3d_cfg')); if (c && typeof c 
 const salvarCFG = () => { try { localStorage.setItem('qm3d_cfg', JSON.stringify(CFG)); } catch {} };
 const ALEA = Math.random, NET = { jogo: false }; // ALEA: sorteio que não mexe no da luta online
 const MOVEL = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches, TOQ = { on: MOVEL, eixo: [0, 0], solta() {} };
+if (CFG.v !== 2) { CFG.v = 2; CFG.teclas = {}; CFG.botoes = {}; } // os botões mudaram: cada magia tem o seu
 if (CFG.leve) CFG.quali = 'leve'; delete CFG.leve;
 /* 0 alta, 1 média, 2 leve, 3 mínima; no automático o jogo escolhe pelo desempenho */
 const nivelDe = () => ({ alta: 0, media: 1, leve: 2 })[CFG.quali] ?? (MOVEL ? 1 : 0); let NIVEL = nivelDe();
@@ -148,14 +150,14 @@ function forma(pts, esp = .04) { // figura plana com espessura, em leque a parti
   }
   return construir(t);
 }
-function rosca(r, sr = MOVEL ? 18 : 28, st = MOVEL ? 6 : 10) { const t = [], p = (i, j) => { const a = i / sr * TAU, b = j / st * TAU, n = [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; return [[Math.cos(a) * (1 + r * Math.cos(b)), r * Math.sin(b), Math.sin(a) * (1 + r * Math.cos(b))], n, n]; }; for (let i = 0; i < sr; i++) for (let j = 0; j < st; j++) { const A = p(i, j), B = p(i + 1, j), C = p(i + 1, j + 1), E = p(i, j + 1); t.push([A, B, C], [A, C, E]); } return construir(t); }
+function rosca(r, sr = MOVEL ? 16 : 22, st = MOVEL ? 5 : 7) { const t = [], p = (i, j) => { const a = i / sr * TAU, b = j / st * TAU, n = [Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]; return [[Math.cos(a) * (1 + r * Math.cos(b)), r * Math.sin(b), Math.sin(a) * (1 + r * Math.cos(b))], n, n]; }; for (let i = 0; i < sr; i++) for (let j = 0; j < st; j++) { const A = p(i, j), B = p(i + 1, j), C = p(i + 1, j + 1), E = p(i, j + 1); t.push([A, B, C], [A, C, E]); } return construir(t); }
 function coroa(ri, seg = MOVEL ? 32 : 48) { const t = [], n = [0, 1, 0], p = (r, a) => [[Math.cos(a) * r, 0, Math.sin(a) * r], n, n]; for (let i = 0; i < seg; i++) { const a = i / seg * TAU, b = (i + 1) / seg * TAU, A = p(1, a), B = p(1, b), C = p(ri, b), E = p(ri, a); t.push([A, B, C], [A, C, E]); } return construir(t); }
 function caixa() { const t = []; for (let e = 0; e < 3; e++) for (const s of [-.5, .5]) { const n = [0, 0, 0]; n[e] = s * 2; const p = (a, b) => { const q = [0, 0, 0]; q[e] = s; q[(e + 1) % 3] = a; q[(e + 2) % 3] = b; return [q, n, norm(q)]; }; const A = p(-.5, -.5), B = p(.5, -.5), C = p(.5, .5), E = p(-.5, .5); t.push([A, B, C], [A, C, E]); } return construir(t); }
 const arco = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const q = lerp(a, b, i / n); return [Math.max(0, Math.cos(q)), Math.sin(q)]; });
 const EST = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * TAU + Math.PI / 2, r = i % 2 ? .42 : 1; return [Math.cos(a) * r, Math.sin(a) * r]; });
 const M = {
-  esf: torno(arco(-Math.PI / 2, Math.PI / 2, MOVEL ? 9 : 14), MOVEL ? 14 : 22, true), meia: torno([[0, 0], ...arco(0, Math.PI / 2, MOVEL ? 5 : 8)], MOVEL ? 14 : 22, true), cubo: caixa(),
-  cil: torno([[0, -.5], [1, -.5], [1, .5], [0, .5]], MOVEL ? 11 : 18), cone: torno([[0, 0], [1, 0], [0, 1]], MOVEL ? 9 : 14), pir: torno([[0, 0], [1, 0], [0, 1]], 4, 'faceta'),
+  esf: torno(arco(-Math.PI / 2, Math.PI / 2, MOVEL ? 8 : 12), MOVEL ? 13 : 18, true), esfP: torno(arco(-Math.PI / 2, Math.PI / 2, 5), 8, true), cilP: torno([[0, -.5], [1, -.5], [1, .5], [0, .5]], 7), coneP: torno([[0, 0], [1, 0], [0, 1]], 6), meia: torno([[0, 0], ...arco(0, Math.PI / 2, MOVEL ? 5 : 8)], MOVEL ? 14 : 22, true), cubo: caixa(),
+  cil: torno([[0, -.5], [1, -.5], [1, .5], [0, .5]], MOVEL ? 10 : 14), cone: torno([[0, 0], [1, 0], [0, 1]], MOVEL ? 8 : 11), pir: torno([[0, 0], [1, 0], [0, 1]], 4, 'faceta'),
   torso: torno([[0, -.5], [.8, -.5], [.84, -.1], [1, .3], [.62, .5], [0, .5]], 18), crist: torno([[0, 0], [.8, 0], [1, .55], [0, 1]], 6, 'faceta'), gema: torno([[0, -1], [1, 0], [0, 1]], 6, 'faceta'),
   sino: torno([[0, 0], [1, 0], [.95, .1], [.66, .42], [.58, .78], [.36, .97], [0, 1]], 24), pedra: torno([[0, 0], [1, 0], [.8, .5], [.45, .8], [.15, 1], [0, 1]], 7, 'faceta'),
   toro: rosca(.1), rosca: rosca(.4), anel: coroa(.84), disco: coroa(0), estrela: forma(EST, .22), pipa: forma([[0, 1], [.7, .15], [0, -1.1], [-.7, .15]], .05),
@@ -191,10 +193,13 @@ gl.bindFramebuffer(gl.FRAMEBUFFER, somF); gl.framebufferTexture2D(gl.FRAMEBUFFER
 
 const CORES = {};
 const rgb = c => CORES[c] || (CORES[c] = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255));
+M.esf.p = M.esfP; M.cil.p = M.cilP; M.cone.p = M.coneP;
+let LODR = .003; // peças com raio ao quadrado menor que isto usam a malha simples
 let FANTASMA = 0, BRANCO = 0, SEMSOMBRA = false; // modificadores do que está sendo desenhado
 /* D: desenha uma malha. luz 0 = sombreada, 1 = cor pura; cont = contorno; a = opacidade; add = brilho somado */
 function D(m, mt, cor, luz = 0, cont = 1, a = 1, add = 0, mat = 0) {
   if (FANTASMA) { a = FANTASMA; cont = 0; }
+  if (m.p) { const x = mt[0] * mt[0] + mt[1] * mt[1] + mt[2] * mt[2], z = mt[8] * mt[8] + mt[9] * mt[9] + mt[10] * mt[10]; if (x < LODR && z < LODR && (m !== M.esf || mt[4] * mt[4] + mt[5] * mt[5] + mt[6] * mt[6] < LODR * 3)) m = m.p; }
   const c = rgb(cor), l = m.l[add ? 2 : a < 1 ? 1 : 0]; caber(l, 1); const b = l.b, o = l.n++ * 24; b.set(mt, o); b[o + 16] = c[0]; b[o + 17] = c[1]; b[o + 18] = c[2]; b[o + 19] = a; b[o + 20] = luz; b[o + 21] = cont; b[o + 22] = mat; b[o + 23] = BRANCO;
 }
 function caber(l, k) { if ((l.n + k) * 24 > l.b.length) { const v = new Float32Array(Math.max(l.b.length * 2, (l.n + k) * 24)); v.set(l.b); l.b = v; } }
@@ -209,7 +214,7 @@ function renderizar(c, esc) {
   for (const m of ms) { let n = 0; for (let i = 0; i < 3; i++) { m.q[i] = m.l[i].n; n += m.l[i].n; } if (!n) continue; gl.bindBuffer(gl.ARRAY_BUFFER, m.ib); if (n > (m.cap || 0)) m.cap = Math.ceil(n * 1.5) + 8; gl.bufferData(gl.ARRAY_BUFFER, m.cap * 96, gl.DYNAMIC_DRAW); let o = 0; for (const l of m.l) { if (l.n) gl.bufferSubData(gl.ARRAY_BUFFER, o, l.b, 0, l.n * 24); o += l.n * 96; l.n = 0; } }
   const lote = i => { for (const m of ms) { if (!m.q[i]) continue; gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, m.ib); const ini = (i > 0 ? m.q[0] : 0) + (i > 1 ? m.q[1] : 0); for (let k = 0; k < 6; k++) gl.vertexAttribPointer(3 + k, 4, gl.FLOAT, false, 96, ini * 96 + k * 16); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.n, m.q[i]); } };
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true);
-  if (NIVEL < 1 || (NIVEL < 2 && vezSombra++ % 2 === 0)) { gl.bindFramebuffer(gl.FRAMEBUFFER, somF); gl.viewport(0, 0, TS, TS); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PS.p); gl.uniformMatrix4fv(PS.u.uVP, false, lz); gl.uniform1f(PS.u.uCont, 0); gl.cullFace(gl.FRONT); lote(0); }
+  if (NIVEL < 2 && vezSombra++ % 2 === 0) { gl.bindFramebuffer(gl.FRAMEBUFFER, somF); gl.viewport(0, 0, TS, TS); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(PS.p); gl.uniformMatrix4fv(PS.u.uVP, false, lz); gl.uniform1f(PS.u.uCont, 0); gl.cullFace(gl.FRONT); lote(0); }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cg.width, cg.height); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
   const hz = proj(cam.x - (cam.x - cam.tx) * 40, 0, cam.z - (cam.z - cam.tz) * 40), sy = 1 - hz[1] / H; gl.bindVertexArray(M.cubo.vao); gl.useProgram(PC.p); gl.uniform3fv(PC.u.uA, rgb(c.ceu[0])); gl.uniform3fv(PC.u.uB, rgb(c.ceu[1])); gl.uniform3fv(PC.u.uSolC, rgb(c.sol)); gl.uniform2f(PC.u.uSol, .68 - cam.tx * .006, clamp(sy, -.5, 1.5)); gl.uniform1f(PC.u.uEsc, esc); gl.uniform1f(PC.u.uAsp, ASP); gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.useProgram(P3.p); const u = P3.u; gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniformMatrix4fv(u.uLuz, false, lz); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform3fv(u.uDir, L); gl.uniform3fv(u.uNev, rgb(c.ceu[1])); gl.uniform3fv(u.uBorda, rgb(c.borda)); gl.uniform1f(u.uEsc, esc); gl.uniform1i(u.uSom, 0); gl.uniform1f(u.uTemS, NIVEL < 2 ? 1 : 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, somT);
@@ -346,22 +351,23 @@ function volumeMusica() {
 
 /* ---------- Entrada: teclado, controles e computador ---------- */
 const tecla = {}, aperto = new Set();
-const ACOES = ['cima', 'baixo', 'esq', 'dir', 'pulo', 'soco', 'k', 'l', 'ult', 'dash', 'troca'];
+const ACOES = ['cima', 'baixo', 'esq', 'dir', 'pulo', 'soco', 'm1', 'm2', 'm3', 'm4', 'ult', 'dash'];
 const TECLAS = [
-  { cima: ['KeyW'], baixo: ['KeyS'], esq: ['KeyA'], dir: ['KeyD'], pulo: ['Space'], soco: ['KeyF'], k: ['KeyG'], l: ['KeyH'], ult: ['KeyR'], dash: ['KeyQ', 'ShiftLeft'], troca: ['KeyE'], n: { mover: 'WASD', pulo: 'Espaço', soco: 'F', k: 'G', l: 'H', ult: 'R', dash: 'Q', troca: 'E' } },
-  { cima: ['ArrowUp'], baixo: ['ArrowDown'], esq: ['ArrowLeft'], dir: ['ArrowRight'], pulo: ['Semicolon', 'Period'], soco: ['KeyJ'], k: ['KeyK'], l: ['KeyL'], ult: ['KeyI'], dash: ['KeyU'], troca: ['KeyO'], n: { mover: 'Setas', pulo: 'Ç', soco: 'J', k: 'K', l: 'L', ult: 'I', dash: 'U', troca: 'O' } },
-  { cima: ['Numpad8'], baixo: ['Numpad5'], esq: ['Numpad4'], dir: ['Numpad6'], pulo: ['Numpad0'], soco: ['Numpad1'], k: ['Numpad2'], l: ['Numpad3'], ult: ['NumpadAdd'], dash: ['Numpad7'], troca: ['Numpad9'], n: { mover: 'Num 8456', pulo: 'Num 0', soco: '1', k: '2', l: '3', ult: '+', dash: '7', troca: '9' } },
+  { cima: ['KeyW'], baixo: ['KeyS'], esq: ['KeyA'], dir: ['KeyD'], pulo: ['Space'], soco: ['KeyF'], m1: ['KeyG'], m2: ['KeyH'], m3: ['KeyR'], m4: ['KeyT'], ult: ['KeyE'], dash: ['KeyQ', 'ShiftLeft'], n: { mover: 'WASD', pulo: 'Espaço', soco: 'F', m1: 'G', m2: 'H', m3: 'R', m4: 'T', ult: 'E', dash: 'Q' } },
+  { cima: ['ArrowUp'], baixo: ['ArrowDown'], esq: ['ArrowLeft'], dir: ['ArrowRight'], pulo: ['Semicolon'], soco: ['KeyJ'], m1: ['KeyK'], m2: ['KeyL'], m3: ['KeyI'], m4: ['KeyO'], ult: ['Period'], dash: ['KeyU'], n: { mover: 'Setas', pulo: 'Ç', soco: 'J', m1: 'K', m2: 'L', m3: 'I', m4: 'O', ult: '.', dash: 'U' } },
+  { cima: ['Numpad8'], baixo: ['Numpad5'], esq: ['Numpad4'], dir: ['Numpad6'], pulo: ['Numpad0'], soco: ['Numpad1'], m1: ['Numpad2'], m2: ['Numpad3'], m3: ['Numpad9'], m4: ['NumpadAdd'], ult: ['NumpadSubtract'], dash: ['Numpad7'], n: { mover: 'Num 8456', pulo: 'Num 0', soco: '1', m1: '2', m2: '3', m3: '9', m4: '+', ult: '-', dash: '7' } },
   { n: {} }
 ];
-const SOLO = { cima: ['KeyW', 'ArrowUp'], baixo: ['KeyS', 'ArrowDown'], esq: ['KeyA', 'ArrowLeft'], dir: ['KeyD', 'ArrowRight'], pulo: ['Space'], soco: ['KeyJ'], k: ['KeyK'], l: ['KeyL'], ult: ['KeyI'], dash: ['ShiftLeft', 'ShiftRight'], troca: ['KeyU', 'KeyE'], n: { mover: 'WASD', pulo: 'Espaço', soco: 'J', k: 'K', l: 'L', ult: 'I', dash: 'Shift', troca: 'U' } };
+const SOLO = { cima: ['KeyW', 'ArrowUp'], baixo: ['KeyS', 'ArrowDown'], esq: ['KeyA', 'ArrowLeft'], dir: ['KeyD', 'ArrowRight'], pulo: ['Space'], soco: ['KeyJ'], m1: ['KeyK', 'Digit1'], m2: ['KeyL', 'Digit2'], m3: ['KeyI', 'Digit3'], m4: ['KeyO', 'Digit4'], ult: ['KeyU', 'KeyE'], dash: ['ShiftLeft', 'ShiftRight'], n: { mover: 'WASD', pulo: 'Espaço', soco: 'J', m1: 'K', m2: 'L', m3: 'I', m4: 'O', ult: 'U', dash: 'Shift' } };
 for (const [j, t] of [...TECLAS.entries(), [0, SOLO]]) for (const a of ACOES) (t[a] ||= []).push('P' + j + a);
 const VIRT = [0, 1, 2, 3].map(j => Object.fromEntries(ACOES.map(a => [a, ['P' + j + a]])));
 const teclasDe = j => NET.jogo ? VIRT[j] : J.n === 1 ? SOLO : TECLAS[j];
 const foi = (...ks) => ks.some(k => aperto.has(k)), segura = l => l.some(k => tecla[k]);
+let ordem = 0; const quando = l => Math.max(0, ...l.map(k => +tecla[k] || 0)), eixoT = (mais, menos) => { const a = quando(mais), b = quando(menos); return a > b ? 1 : b > a ? -1 : 0; }; // a última direção apertada vence
 addEventListener('keydown', e => {
   if (PAINEL) return;
   if (/^(Space|Arrow|Enter|Escape|Numpad)/.test(e.code)) e.preventDefault();
-  acordarSom(); if (e.repeat) return; tecla[e.code] = true; aperto.add(e.code);
+  acordarSom(); if (e.repeat) return; tecla[e.code] = ++ordem; aperto.add(e.code);
   if (e.code === 'KeyM') { mudo = !mudo; avisoPad(mudo ? 'SOM DESLIGADO' : 'SOM LIGADO'); }
   if (e.code === 'KeyN') volumeMusica();
   if (NET.jogo) PAD.usa[0] = false; else for (let j = 0; j < J.n; j++) for (const a of ACOES) if (teclasDe(j)[a].includes(e.code)) PAD.usa[j] = false;
@@ -370,7 +376,7 @@ addEventListener('keyup', e => { tecla[e.code] = false; });
 addEventListener('blur', () => { for (const k in tecla) tecla[k] = false; aperto.clear(); if (J.tela === 'luta' && !NET.jogo) J.pausa = true; });
 function acordarSom() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { mudo = true; } } else if (ac.state !== 'running') ac.resume().catch(() => {}); }
 const PAD = { antes: {}, usa: [false, false, false, false], de: [null, null, null, null], eixo: [[0, 0], [0, 0], [0, 0], [0, 0]], msg: '', msgT: 0, qtd: 0, lista: [] };
-const BOTOES = { pulo: [0], l: [1], soco: [2], k: [3], troca: [4], dash: [5, 7], ult: [6], start: [9], cima: [12], baixo: [13], esq: [14], dir: [15] };
+const BOTOES = { pulo: [0], m2: [1], soco: [2], m1: [3], m3: [4], m4: [5], dash: [7], ult: [6], start: [9], cima: [12], baixo: [13], esq: [14], dir: [15] };
 const ehPS = pad => /054c|playstation|dualsense|dualshock|^wireless controller/i.test(pad.id);
 const nomeBotao = (i, ps) => (ps ? ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options', 'L3', 'R3', '↑', '↓', '←', '→'] : ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Select', 'Start', 'L3', 'R3', '↑', '↓', '←', '→'])[i] || 'Botão ' + (i + 1);
 function botoesDe(j) { const c = CFG.botoes[j]; if (!c) return BOTOES; const o = { ...BOTOES }, usados = Object.values(c); for (const a in o) if (!(a in c) && o[a].length > 1) o[a] = o[a].filter(i => !usados.includes(i)); for (const a in c) o[a] = [c[a]]; return o; }
@@ -389,9 +395,9 @@ function lerPads() { // controles escolhidos nas opções vão primeiro; os outr
     if (J.tela === 'luta' && !J.pausa) {
       if (novo('start')) aperto.add('KeyP'); if (j < 0) continue; const e = Math.hypot(ex, ey) > .22 ? [ex, ey] : [(b[15] ? 1 : 0) - (b[14] ? 1 : 0), (b[13] ? 1 : 0) - (b[12] ? 1 : 0)]; if (e[0] || e[1]) PAD.eixo[j] = e;
       for (const a of ACOES) if (novo(a)) aperto.add('P' + j + a);
-    } else if (J.tela === 'luta') { if (novo('start') || novo('pulo')) aperto.add('KeyP'); else if (novo('l')) aperto.add('KeyR'); }
-    else if (J.tela === 'kit') { if (j >= 0) for (const a of ACOES) if (novo(a)) aperto.add('P' + j + a); if (novo('l')) aperto.add('Escape'); }
-    else { for (const [a, k] of [['esq', 'ArrowLeft'], ['dir', 'ArrowRight'], ['cima', 'ArrowUp'], ['baixo', 'ArrowDown'], ['pulo', 'Enter'], ['start', 'Enter'], ['l', 'Escape']]) if (novo(a)) aperto.add(k); }
+    } else if (J.tela === 'luta') { if (novo('start') || novo('pulo')) aperto.add('KeyP'); else if (novo('m2')) aperto.add('KeyR'); }
+    else if (J.tela === 'kit') { if (j >= 0) for (const a of ACOES) if (novo(a)) aperto.add('P' + j + a); if (novo('m2')) aperto.add('Escape'); }
+    else { for (const [a, k] of [['esq', 'ArrowLeft'], ['dir', 'ArrowRight'], ['cima', 'ArrowUp'], ['baixo', 'ArrowDown'], ['pulo', 'Enter'], ['start', 'Enter'], ['m2', 'Escape']]) if (novo(a)) aperto.add(k); }
   }
 }
 function avisoPad(m) { PAD.msg = m; PAD.msgT = 3; }
@@ -399,7 +405,7 @@ addEventListener('gamepadconnected', () => avisoPad('CONTROLE CONECTADO'));
 addEventListener('gamepaddisconnected', e => { delete PAD.antes[e.gamepad.index]; PAD.usa.fill(false); avisoPad('CONTROLE DESCONECTADO'); if (J.tela === 'luta' && !NET.jogo) J.pausa = true; });
 function nomes(j) { // nomes dos botões que aparecem na tela para cada jogador
   const l = NET.jogo ? 0 : j, pad = PAD.de[l]; if (!pad || !(PAD.usa[l] || CFG.disp[l].startsWith('pad') || !temTeclas(l))) return NET.jogo || J.n === 1 ? SOLO.n : TECLAS[j].n;
-  const B = botoesDe(l), o = { mover: 'Analógico' }; for (const a of ['pulo', 'soco', 'k', 'l', 'ult', 'dash', 'troca']) o[a] = nomeBotao(B[a][0], ehPS(pad)); return o;
+  const B = botoesDe(l), o = { mover: 'Analógico' }; for (const a of ACOES.slice(4)) o[a] = nomeBotao(B[a][0], ehPS(pad)); return o;
 }
 const temTeclas = j => ['cima', 'baixo', 'esq', 'dir', 'soco'].every(a => TECLAS[j][a].length > 1);
 /* Quem o computador controla: escolhido na tela de poderes ou nas opções, ou o jogador 4 sem controle nem teclas */
@@ -494,7 +500,7 @@ function levantar(q, frac) { Object.assign(q, { est: 'livre', et: 0, vida: q.vid
 function tiro(o) { J.tiros.push({ t: 0, vida: 2, r: .4, vx: 0, vy: 0, vz: 0, y: 1.1, feridos: new Set(), dono: null, ...o }); }
 
 /* ============================ PODERES ============================
-   Cada poder tem k e l (especiais) e u (supremo). Passo da lógica no
+   Cada magia tem um poder só (k) e o supremo dela (u). Passo da lógica no
    primeiro função de efeito(), desenho 3D na segunda. */
 const fr = (p, d, l = 0) => [p.x + Math.sin(p.yaw) * d + Math.cos(p.yaw) * l, p.z + Math.cos(p.yaw) * d - Math.sin(p.yaw) * l];
 const golpe = (p, nome, dur) => { p.est = 'golpe'; p.et = 0; p.dur = dur; p.poseFixa = nome; };
@@ -518,64 +524,50 @@ const PIPAC = ['#ff9f45', '#3aa0d8', '#e8506e', '#8fd14f', '#ffd23c'], VIDROC = 
 const soltaPipa = (p, x, y, z, v, dano, n, u) => tiro({ x, y, z, vx: v[0], vy: v[1], vz: v[2], vida: 2.8, dono: p, dano, r: .45, tipo: 'pipa', cor: PIPAC[n % 5], guia: true, ult: u });
 
 const PODERES = [
-  { nome: 'DOBRA DO ESPAÇO', curto: 'ESPAÇO', aura: '#38d6c0', kn: 'Vinco Cortante', kc: 3, ln: 'Atalho', lc: 4.5, un: 'ORIGAMI COLOSSAL',
+  { nome: 'DOBRA DO ESPAÇO', curto: 'ESPAÇO', aura: '#38d6c0', kn: 'Vinco Cortante', kc: 3, un: 'ORIGAMI COLOSSAL',
     k(p) { golpe(p, 'magia', .38); SFX.magia(); const o = [p.x, p.z, p.yaw]; efeito(.5, marca([.15], () => linha(p, 7.5, 1, 26, { emp: 7, ky: 5, forte: true })), k => { for (let i = 0; i < 7; i++) { const d = 1 + i * 1.05; if (d > k * 26) break; const t = Math.sin(Math.min(1, k * 1.15 + .05) * Math.PI) * (i % 2 ? 2 : 1.3); D(M.pir, N(I, o[0] + Math.sin(o[2]) * d, 0, o[1] + Math.cos(o[2]) * d, 0, o[2] + (i % 2 ? .4 : -.4), 0, .75, Math.max(.02, t), .4), i % 2 ? '#f7ead0' : '#38d6c0'); } }); },
-    l(p) { const e = perto(p); papel(p.x, 1, p.z, this.aura, 10); SFX.magia(); if (e) { const a = Math.atan2(e.x - p.x, e.z - p.z); p.x = e.x + Math.sin(a) * (e.r + 1); p.z = e.z + Math.cos(a) * (e.r + 1); p.yaw = a + Math.PI; } else [p.x, p.z] = fr(p, 5); dentro(p); p.inv = Math.max(p.inv, .45); golpe(p, 'chute', .34); papel(p.x, 1, p.z, this.aura, 10); efeito(.3, marca([.2], () => area(p.x, p.z, 2.6, 34, { yaw: p.yaw, ang: 1.3, emp: 9, ky: 5, forte: true }))); },
     u(p) { ult(p, 1.8); const z0 = J.cz, bx = k => J.cx + lerp(-18, 18, k); efeito(1.7, marca(seq(8, .15, .85), i => area(bx(.15 + i * .1), z0, 5.5, 22, { emp: 4, ky: 4, forte: true, alt: 9 })), k => { const m = N(I, bx(k), 2.6 + Math.sin(k * 9) * .4, z0, 0, Math.PI / 2, 0, 2.2), a = Math.sin(k * 26) * .5; D(M.pir, N(m, 0, 0, 0, Math.PI / 2, 0, 0, .55, 1.6, .5), '#38d6c0'); D(M.pir, N(m, 0, 0, 0, -Math.PI / 2, 0, 0, .55, 1.7, .4), '#f7ead0'); D(M.pir, N(m, 0, .1, 1, .6, 0, 0, .2, 1.3, .2), '#f2a51f'); D(M.pir, N(m, 0, 1.1, 1.8, 1.9, 0, 0, .18, .6, .15), '#f7ead0'); for (const s of [-1, 1]) D(M.pir, N(m, s * .2, .1, 0, 0, 0, s * (-1.35 + a), .65, 2.4, .1), s > 0 ? '#ffcf5c' : '#f2a51f'); }); } },
-  { nome: 'RITMO', curto: 'RITMO', aura: '#ff5a7d', kn: 'Onda Grave', kc: 2.2, ln: 'Contratempo', lc: 4, un: 'SOLO FINAL',
+  { nome: 'RITMO', curto: 'RITMO', aura: '#ff5a7d', kn: 'Onda Grave', kc: 2.2, un: 'SOLO FINAL',
     k(p) { golpe(p, 'soco1', .3); SFX.forte(); const s = Math.sin(p.yaw), c = Math.cos(p.yaw); tiro({ x: p.x + s, z: p.z + c, vx: s * 13, vz: c * 13, vida: .8, dono: p, dano: 22, r: 1, tipo: 'onda', cor: this.aura, fura: true, forte: true }); },
-    l(p) { p.est = 'mergulho'; p.et = 0; p.vy = 9.5; p.vx = Math.sin(p.yaw) * 7; p.vz = Math.cos(p.yaw) * 7; p.inv = .8; p.poseFixa = 'cima'; SFX.vento(); },
     u(p) { ult(p, 2); efeito(1.9, marca(seq(7, .03, .9), i => { const f = i === 6; p.poseFixa = i % 2 ? 'soco1' : 'soco2'; for (const y of [.1, 1.2]) anel(p.x, y, p.z, f ? 22 : 9, i % 2 ? '#3aa0d8' : '#ff5a7d', .5); SFX.forte(); area(p.x, p.z, f ? 40 : 9, f ? 60 : 15, { emp: f ? 11 : 1, ky: f ? 7 : 1.5, forte: f, alt: 9 }); })); } },
-  { nome: 'FORJA', curto: 'FORJA', aura: '#ff7a2e', kn: 'Chão em Brasa', kc: 3.5, ln: 'Couraça', lc: 7, un: 'FORJA ABERTA',
+  { nome: 'FORJA', curto: 'FORJA', aura: '#ff7a2e', kn: 'Chão em Brasa', kc: 3.5, un: 'FORJA ABERTA',
     k(p) { golpe(p, 'baque', .5); SFX.forte(); const pts = [1, 2, 3, 4, 5].map(i => fr(p, i * 1.35 + .3)); efeito(.8, marca(seq(5, 0, .5), i => { area(pts[i][0], pts[i][1], 1, 16, calor({ emp: 2, ky: 6, forte: i > 3 })); cisco(...[pts[i][0], .5, pts[i][1]], '#ffb02e', 6); }), k => pts.forEach(([x, z], i) => { const q = clamp((k - i * .125) / .4, 0, 1); if (q > 0 && q < 1) { const t = Math.sin(q * Math.PI) * (1.6 + i * .25); D(M.crist, N(I, x, 0, z, .1, i, .15, .5, t, .5), '#ff7a2e', .6); D(M.crist, N(I, x, 0, z, .1, i, .15, .3, t * 1.12, .3), '#ffe07a', 2, 0); } })); },
-    l(p) { golpe(p, 'vence', .4); p.escudo = 3; anel(p.x, .2, p.z, 3.4, this.aura); SFX.magia(); area(p.x, p.z, 3, 16, { emp: 10, ky: 4, forte: true }); },
     u(p) { ult(p, 2.1); efeito(2, marca(seq(12, 0, .72), i => { const v = alvos(p), e = v.length && i % 3 !== 2 ? v[i % v.length] : null, [a, b] = e ? [e.x, e.z] : sorteio(9); tiro({ x: a - 2, y: 13, z: b, vx: 2.6, vy: -17, dono: p, dano: 19, r: .7, tipo: 'bigorna', cor: '#ff7a2e', explode: 2.2, quente: true, ult: true }); })); } },
-  { nome: 'DONO DO TEMPO', curto: 'TEMPO', aura: '#d9f26b', kn: 'Segundo Roubado', kc: 5, ln: 'Rebobinar', lc: 8, un: 'MEIA-NOITE',
+  { nome: 'DONO DO TEMPO', curto: 'TEMPO', aura: '#d9f26b', kn: 'Segundo Roubado', kc: 5, un: 'MEIA-NOITE',
     k(p) { golpe(p, 'magia', .35); SFX.magia(); const [x, z] = fr(p, 3); efeito(.6, marca([.15], () => area(x, z, 3.2, 14, { fn: e => congelar(e, 2, false) })), k => relogio(x, .15, z, 3.2 * Math.min(1, k * 4), k * 9, 1 - k)); },
-    l(p) { const a = p.hist[0] || p, x0 = p.x, z0 = p.z, c = clamp(a.vida - p.vida, 0, p.vidaMax * (J.modo === 'versus' ? .15 : .3)); for (let i = p.hist.length - 1; i > 0; i -= 12) { const h = p.hist[i]; J.part.push({ x: h.x, y: h.y, z: h.z, t: 0, vida: .5, m: 'rastro', p, yaw: p.yaw, pose: p.pose.slice() }); } p.x = a.x; p.z = a.z; p.y = a.y; p.vida += c; p.hist = []; p.inv = Math.max(p.inv, .6); golpe(p, 'cima', .3); SFX.magia(); if (c >= 1) texto(p.x, 2.2, p.z, '+' + Math.round(c), '#8cf08a', 34); anel(x0, .2, z0, 2.8, this.aura); anel(p.x, .2, p.z, 2.8, this.aura); area(x0, z0, 2.8, 24, { emp: 7, ky: 4, forte: true }); },
     u(p) { ult(p, 2.2); J.tiros = J.tiros.filter(s => s.dono === p); for (const e of alvos(p)) congelar(e, e.chefe ? 4.6 : 2.1, false); const x = J.cx, z = J.cz; efeito(2.1, marca(seq(12, .08, .88), i => { const f = i === 11; som('triangle', f ? 220 : 660, f ? 110 : 640, f ? .8 : .15, .18); if (f) { alvos(p).forEach(e => { e.gelo = 0; }); J.flash = .7; p.poseFixa = 'baque'; } tudo(f ? 60 : 11, { emp: 0, ky: f ? 7 : 0, forte: f }); }), k => { J.escuro = Math.max(J.escuro, .35 * some(k)); relogio(x, .2, z, 8.5, Math.floor(k * 13) / 12 * TAU, some(k)); }); } },
-  { nome: 'JARDIM BRAVO', curto: 'JARDIM', aura: '#8fd14f', kn: 'Planta Birrenta', kc: 6, ln: 'Cipó Puxão', lc: 4, un: 'MATO SEM FIM',
+  { nome: 'JARDIM BRAVO', curto: 'JARDIM', aura: '#8fd14f', kn: 'Planta Birrenta', kc: 6, un: 'MATO SEM FIM',
     k(p) { golpe(p, 'baque', .3); SFX.magia(); const [x, z] = fr(p, 1.5); let prox = .3, m = 0; poeira(x, z, 8); efeito(5, (k, dt) => { prox -= dt; m -= dt; if (prox <= 0) { if (area(x, z, 2.3, 9, { emp: 2, ky: 2 })) { prox = .7; m = .16; } else prox = .1; } }, k => planta(x, z, 1.6 * some(k, 14, 10), 1, m > 0)); },
-    l(p) { golpe(p, 'soco1', .36); SFX.vento(); const o = [p.x, p.z, p.yaw]; efeito(.45, marca([.3], () => { linha(p, 8, 1.1, 18, { ky: 2, fn: e => { const dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz), f = Math.max(0, d - 1.4) * (e.chefe ? .3 : 4); e.vx = dx / d * f; e.vz = dz / d * f; } }); }), k => { const L = 8 * Math.min(1, k * 3.4, (1 - k) * 2.4), s = Math.sin(o[2]), c = Math.cos(o[2]); for (let i = 0; i < 22; i++) { const d = .4 + L * i / 22, w = Math.sin(i * .9 + k * 12) * .2; D(i % 5 === 4 ? M.gema : M.esf, N(I, o[0] + s * d + c * w, 1 + Math.cos(i * .7) * .13, o[1] + c * d - s * w, 0, i, 0, i % 5 === 4 ? .28 : .15), i % 5 === 4 ? '#8fd14f' : '#5a9a3c'); } }); },
     u(p) { ult(p, 2, 'baque'); const pl = []; efeito(2, marca([...seq(11, .04, .72), .74], i => { if (i === 11) return curar(p, .2); const v = alvos(p), e = v.length && i % 2 === 0 ? v[(i / 2) % v.length] : null, [x, z] = e ? [e.x, e.z] : sorteio(9); pl.push([x, z, .04 + i * .068, 2.4 + (i * 7) % 5 * .35, i]); area(x, z, 1.9, 23, { emp: 2, ky: 6, forte: true }); poeira(x, z, 5); }), k => { for (const [x, z, t0, t, i] of pl) planta(x, z, t * Math.min(1, (k - t0) * 9, (1 - k) * 9), i, false); }); } },
-  { nome: 'VIDRO VIVO', curto: 'VIDRO', aura: '#9be7f0', kn: 'Leque de Cacos', kc: 3, ln: 'Reflexo Falso', lc: 5, un: 'VITRAL PARTIDO',
+  { nome: 'VIDRO VIVO', curto: 'VIDRO', aura: '#9be7f0', kn: 'Leque de Cacos', kc: 3, un: 'VITRAL PARTIDO',
     k(p) { golpe(p, 'magia', .3); SFX.magia(); for (let i = -2; i <= 2; i++) { const a = p.yaw + i * .2; tiro({ x: p.x + Math.sin(a) * .6, z: p.z + Math.cos(a) * .6, vx: Math.sin(a) * 15, vz: Math.cos(a) * 15, vida: .7, dono: p, dano: 10, r: .4, tipo: 'caco', cor: VIDROC[i + 2] }); } },
-    l(p) { const x = p.x, z = p.z, c = { x, y: p.y, z, yaw: p.yaw, pose: p.pose.slice() }; let fim = false; [p.x, p.z] = fr(p, -3.4); dentro(p); p.inv = Math.max(p.inv, .7); golpe(p, 'guarda', .15); SFX.magia(); efeito(1.6, k => { if (fim || k < .12 || !(k > .95 || alvos(p).some(e => Math.hypot(e.x - x, e.z - z) < 1.2 + e.r))) return; fim = true; VIDROC.forEach(q => papel(x, 1, z, q, 5)); anel(x, .5, z, 3, '#9be7f0'); SFX.forte(); area(x, z, 2.8, 34, { emp: 7, ky: 6, forte: true }); }, () => { if (fim) return; FANTASMA = .45; nina(p, c); FANTASMA = 0; D(M.crist, N(I, x, 0, z, 0, .3, 0, .75, 2.2, .75), '#9be7f0', .6, 0, .3); }); },
     u(p) { ult(p, 2); const x = J.cx, z = J.cz; let n = 0; efeito(1.9, marca([.3, .5, .74], i => { n = i + 1; const f = i === 2; J.treme = f ? .8 : .4; SFX.forte(); if (f) { J.flash = .7; p.poseFixa = 'baque'; for (let q = 0; q < 14; q++) { const [a, b] = sorteio(8); papel(x + a, 2 + q % 4, z + b, VIDROC[q % 5], 6); } } tudo([28, 18, 68][i], { ky: f ? 7 : 0, forte: f }); }), k => { if (n > 2) return; const q = Math.min(1, k / .3), y = lerp(16, 0, q * q); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; for (let j = 0; j < 3; j++) D(M.cubo, N(I, x + Math.cos(a) * 8.5, y + .9 + j * 1.6, z + Math.sin(a) * 8.5, 0, -a, n * .06 * ((i + j) % 3 - 1), .1, 1.52, 4.3), VIDROC[(i * 2 + j) % 5], .8, 0, .5); } for (let i = 0; i < 8; i++) D(M.disco, N(I, x + Math.cos(i * .785) * 4.6, y + 5.6, z + Math.sin(i * .785) * 4.6, 0, 0, 0, 2), VIDROC[i % 5], 1, 0, .28); }); } },
-  { nome: 'CÉU DE PIPAS', curto: 'PIPAS', aura: '#ff9f45', kn: 'Pipa Teimosa', kc: 3.5, ln: 'Vento de Rabiola', lc: 4.5, un: 'REVOADA',
+  { nome: 'CÉU DE PIPAS', curto: 'PIPAS', aura: '#ff9f45', kn: 'Pipa Teimosa', kc: 3.5, un: 'REVOADA',
     k(p) { golpe(p, 'soco1', .3); SFX.vento(); for (let i = 0; i < 3; i++) { const a = p.yaw + (i - 1) * .7; soltaPipa(p, p.x, 1.5, p.z, [Math.sin(a) * 7, 3, Math.cos(a) * 7], 13, i); } },
-    l(p) { anel(p.x, .4, p.z, 3.2, '#ffffff'); poeira(p.x, p.z, 12); SFX.vento(); area(p.x, p.z, 3, 20, { emp: 7, ky: 7, forte: true }); p.est = 'livre'; p.vy = 11; p.plana = 1.7; p.inv = Math.max(p.inv, .4); },
     u(p) { ult(p, 1.7); efeito(1.6, marca(seq(16, 0, .9), i => { const a = i * 2.4; soltaPipa(p, J.cx + Math.cos(a) * 9, 9, J.cz + Math.sin(a) * 6, [-Math.cos(a) * 3, -8, -Math.sin(a) * 3], 11, i, true); if (i % 3 === 0) SFX.vento(); })); } },
-  { nome: 'CHUVA BOA', curto: 'CHUVA', aura: '#6fe0b0', kn: 'Gole de Orvalho', kc: 9, ln: 'Poça Boa', lc: 10, un: 'TEMPORAL DE VIDA',
+  { nome: 'CHUVA BOA', curto: 'CHUVA', aura: '#6fe0b0', kn: 'Gole de Orvalho', kc: 9, un: 'TEMPORAL DE VIDA',
     k(p) { golpe(p, 'cima', .4); SFX.magia(); for (const q of aliados(p)) if (q === p || Math.hypot(q.x - p.x, q.z - p.z) < 3) curar(q, .2); anel(p.x, .2, p.z, 3, this.aura); area(p.x, p.z, 2.4, 10, { emp: 7, ky: 3 }); efeito(.8, () => {}, k => { for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + k * 4; D(M.gema, N(I, p.x + Math.cos(a) * 1.1, .5 + k * 2, p.z + Math.sin(a) * 1.1, 0, 0, 0, .12 * (1 - k), .2 * (1 - k)), '#6fe0b0', .8); } }); },
-    l(p) { golpe(p, 'baque', .35); SFX.magia(); const x = p.x, z = p.z; efeito(5, marca(seq(6, .1, .95), () => { for (const q of aliados(p)) if (Math.hypot(q.x - x, q.z - z) < 2.8) curar(q, .05); area(x, z, 2.8, 8, { ky: 1, alt: 1.5 }); }), k => { const e = some(k, 10, 8); D(M.disco, N(I, x, .05, z, 0, 0, 0, 2.8 * e), '#3fae8a', .8, 0, .7); D(M.anel, N(I, x, .07, z, 0, 0, 0, 2.8 * e), '#b9f5da', 1, 0, .9); for (let i = 0; i < 6; i++) { const f = (J.t * .8 + i / 6) % 1; D(M.gema, N(I, x + Math.cos(i * 2.1) * 1.7, f * 1.8, z + Math.sin(i * 2.1) * 1.7, 0, 0, 0, .1 * (1 - f) * e, .18 * (1 - f) * e), '#b9f5da', .8); } }); },
     u(p) { ult(p, 2.1); for (const q of aliados(p)) if (q.est === 'caido') levantar(q, .1); const x = J.cx, z = J.cz; efeito(2, marca(seq(10, .02, .9), () => { aliados(p).forEach(q => curar(q, .055)); tudo(12, { ky: 1 }); ruido(.15, .1, 2500); }), k => { const a = some(k); J.escuro = Math.max(J.escuro, .22 * a); for (let i = 0; i < 10; i++) for (let j = 0; j < 3; j++) D(M.esf, N(I, x + Math.cos(i * 2.4) * (2 + i * .75) + j * 1.1 - 1, 7.4 + (j % 2) * .4, z + Math.sin(i * 2.4) * (2 + i * .75), 0, 0, 0, (1 + (j === 1 ? .35 : 0)) * a), i % 2 ? '#3fae8a' : '#6fe0b0'); for (let i = 0; i < 80; i++) { const y = 7 - ((i * .37 + J.t * 13) % 7); D(M.gema, N(I, x + Math.cos(i * 2.4) * Math.sqrt(i) * 1.05, y, z + Math.sin(i * 2.4) * Math.sqrt(i) * 1.05, 0, 0, 0, .06, .24, .06), i % 3 ? '#6fe0b0' : '#d8ffee', 1, 0); } }); } },
-  { nome: 'BURACO NEGRO', curto: 'B.NEGRO', aura: '#ff8a3d', kn: 'Puxão do Abismo', kc: 5, ln: 'Fome de Luz', lc: 7, un: 'ESTRELA ENGOLIDA',
+  { nome: 'BURACO NEGRO', curto: 'B.NEGRO', aura: '#ff8a3d', kn: 'Puxão do Abismo', kc: 5, un: 'ESTRELA ENGOLIDA',
     k(p) { golpe(p, 'magia', .35); SFX.magia(); const [x, z] = fr(p, 3.4), f = marca(seq(6, .1, .85), i => { const u = i === 5; area(x, z, 2.2, u ? 20 : 6, { ky: u ? 6 : .5, forte: u }); som('sine', 90, 45, .15, .2); }); efeito(1.8, (k, dt) => { atrair(x, z, dt, 2.6, 8); f(k); }, k => buracoNegro(x, 1.2, z, .75 * some(k, 6, 8))); },
-    l(p) { golpe(p, 'cima', .3); SFX.magia(); let prox = .2; efeito(3, (k, dt) => { if (p.est === 'caido') return; J.tiros = J.tiros.filter(s => { if (s.dono === p || (s.dono && J.modo !== 'versus') || Math.hypot(s.x - p.x, s.z - p.z) > 2.6) return true; p.en = Math.min(100, p.en + 7); cisco(s.x, s.y, s.z, '#ff8a3d', 4); return false; }); prox -= dt; if (prox <= 0) { prox = .5; area(p.x, p.z, 1.9, 7, { emp: 2, ky: 1 }); } }, k => { for (const m of [0, 2.09, 4.19]) buracoNegro(p.x + Math.cos(k * 16 + m) * 1.5, p.y + 1.1, p.z + Math.sin(k * 16 + m) * 1.5, .22 * some(k, 10, 10)); }); },
     u(p) { ult(p, 2.3); const x = J.cx, z = J.cz, f = marca([...seq(9, .1, .74), .87], i => { if (i < 9) { tudo(10, { ky: .5 }); som('sine', 80, 35, .2, .25); return; } J.flash = .8; J.treme = .9; p.poseFixa = 'baque'; anel(x, .3, z, 16, '#ff8a3d', .5); cisco(x, 3, z, '#ffe07a', 34, 16); area(x, z, 60, 62, { emp: 9, ky: 7, forte: true, alt: 20 }); }); efeito(2.2, (k, dt) => { if (k < .82) atrair(x, z, dt, 2); J.treme = Math.max(J.treme, .1); f(k); }, k => { J.escuro = Math.max(J.escuro, .55 * some(k)); buracoNegro(x, 3.4, z, k < .8 ? 2 * Math.min(1, k * 4) : 2 * Math.max(0, 1 - (k - .8) / .07)); }); } },
-  { nome: 'BURACO BRANCO', curto: 'B.BRANCO', aura: '#fff1b8', kn: 'Jorro Estelar', kc: 4, ln: 'Sai Pra Lá', lc: 5, un: 'MANHÃ INFINDA',
+  { nome: 'BURACO BRANCO', curto: 'B.BRANCO', aura: '#fff1b8', kn: 'Jorro Estelar', kc: 4, un: 'MANHÃ INFINDA',
     k(p) { golpe(p, 'magia', .5); SFX.magia(); const [x, z] = fr(p, 1.4), y0 = p.yaw; efeito(.7, marca(seq(8, .1, .7), i => { const a = y0 + Math.sin(i * 2.1) * .35; tiro({ x, z, vx: Math.sin(a) * 14, vz: Math.cos(a) * 14, vida: 1.1, dono: p, dano: 7, r: .4, tipo: 'estrela', cor: i % 2 ? '#7fe0d0' : '#ffe9a0' }); if (i % 2) SFX.vento(); }), k => buracoBranco(x, 1.2, z, .5 * some(k))); },
-    l(p) { golpe(p, 'vence', .35); SFX.forte(); J.treme = .35; [2, 3.4, 4.8].forEach((r, i) => anel(p.x, .2 + i * .5, p.z, r, i === 1 ? '#38b8a6' : '#fff1b8', .45)); for (const s of J.tiros) if (s.dono !== p && (!s.dono || J.modo === 'versus') && Math.hypot(s.x - p.x, s.z - p.z) < 5) Object.assign(s, { dono: p, vx: -s.vx * 1.4, vz: -s.vz * 1.4, t: 0, feridos: new Set(), guia: false }); area(p.x, p.z, 4.6, 24, { emp: 15, ky: 5, forte: true }); efeito(.4, () => {}, k => buracoBranco(p.x, 1.1, p.z, (.7 + k) * (1 - k))); },
     u(p) { ult(p, 2.2); const x = J.cx, z = J.cz; efeito(2.1, marca([...seq(36, .12, .76), .86], i => { if (i === 36) { J.flash = 1; J.treme = .8; anel(x, .3, z, 18, '#fff1b8', .5); tudo(58, { ky: 7, forte: true }); return; } const v = alvos(p), e = i % 2 === 0 && v.length ? v[(i / 2) % v.length] : null, a = e ? Math.atan2(e.x - x, e.z - z) : i * 2.4, d = e ? Math.hypot(e.x - x, e.z - z) : 7; tiro({ x, y: 4, z, vx: Math.sin(a) * d * 2.4, vy: -7.4, vz: Math.cos(a) * d * 2.4, vida: .55, dono: p, dano: 9, r: .8, tipo: 'estrela', cor: i % 3 ? '#ffe9a0' : '#7fe0d0', fura: true, ult: true }); }), k => buracoBranco(x, 4.2, z, 1.5 * some(k))); } },
-  { nome: 'FOGO', curto: 'FOGO', aura: '#ff5a2e', kn: 'Sopro de Brasa', kc: 3.5, ln: 'Rastro Quente', lc: 5, un: 'MIL LÍNGUAS',
+  { nome: 'FOGO', curto: 'FOGO', aura: '#ff5a2e', kn: 'Sopro de Brasa', kc: 3.5, un: 'MIL LÍNGUAS',
     k(p) { golpe(p, 'soco1', .6); ruido(.5, .3, 900); efeito(.65, marca(seq(5, .1, .7), i => { const f = i === 4; area(p.x, p.z, 5.2, f ? 12 : 6, calor({ yaw: p.yaw, ang: .5, emp: f ? 7 : 1, ky: f ? 4 : .4, forte: f, fn: e => queimar(p, e) })); }), k => { const L = 5 * Math.min(1, k * 4), a = Math.min(1, (1 - k) * 5); for (let i = 0; i < 16; i++) { const d = .8 + i / 16 * L, [x, z] = fr(p, d, Math.sin(i * 2.4 + J.t * 9) * d * .3); chama(x, .75, z, (.45 + d * .16) * a, i); } }); },
-    l(p) { const a = [p.x, p.z]; [p.x, p.z] = fr(p, 5.2); dentro(p); const b = [p.x, p.z]; p.inv = Math.max(p.inv, .4); golpe(p, 'dash', .2); ruido(.3, .35, 1200); const pts = seq(7, 0, 1).map(q => [lerp(a[0], b[0], q), lerp(a[1], b[1], q)]), g1 = (dano, o) => { const v = new Set(); for (const [x, z] of pts) for (const e of alvos(p)) if (!v.has(e) && Math.hypot(e.x - x, e.z - z) < 1 + e.r && e.y < 2) { v.add(e); ferir(e, dano, calor(o)); queimar(p, e); } }; efeito(2.4, marca(seq(6, 0, .92), i => g1(i ? 6 : 18, { ky: i ? .6 : 5, forte: !i })), k => pts.forEach(([x, z], i) => chama(x, 0, z, (1 + (i * 3) % 4 * .15) * some(k, 12, 5), i))); },
     u(p) { ult(p, 2.2); ruido(1.5, .4, 700); const x = p.x, z = p.z; efeito(2.1, marca(seq(10, .06, .86), i => { const f = i === 9; if (f) { J.flash = .6; J.treme = .7; p.poseFixa = 'baque'; } area(x, z, f ? 60 : 4 + i * 2.5, f ? 56 : 11, calor({ emp: f ? 8 : 0, ky: f ? 7 : .5, forte: f, alt: 9, fn: e => queimar(p, e) })); }), k => { const L = Math.min(1, k * 1.8) * 15, a = Math.min(1, (1 - k) * 6); for (let i = 0; i < 70; i++) { const d = Math.sqrt(i / 70) * 15, b = i * 2.4; if (d < L && d > 1.3) { const q = x + Math.cos(b) * d, w = z + Math.sin(b) * d; if (Math.hypot(q, w) < 16) chama(q, 0, w, (1.3 + (i * 7) % 5 * .25) * a, i); } } }); } },
-  { nome: 'GELO', curto: 'GELO', aura: '#8fd8ff', kn: 'Lança de Geada', kc: 4, ln: 'Chão de Inverno', lc: 6, un: 'NOITE POLAR',
+  { nome: 'GELO', curto: 'GELO', aura: '#8fd8ff', kn: 'Lança de Geada', kc: 4, un: 'NOITE POLAR',
     k(p) { golpe(p, 'soco1', .3); SFX.magia(); const s = Math.sin(p.yaw), c = Math.cos(p.yaw); tiro({ x: p.x + s, z: p.z + c, vx: s * 17, vz: c * 17, vida: .75, dono: p, dano: 18, r: .6, tipo: 'lanca', cor: this.aura, fura: true, congela: 1.7 }); },
-    l(p) { golpe(p, 'baque', .4); SFX.forte(); J.treme = .25; const x = p.x, z = p.z; efeito(1, marca([.1], () => { area(x, z, 3.7, 16, { fn: e => congelar(e, 1.5) }); papel(x, .8, z, '#c9efff', 12); }), k => { const a = some(k, 9, 5); for (let i = 0; i < 18; i++) { const d = 1.1 + (i % 3) * 1.15, b = i / 18 * TAU; cristal(x + Math.cos(b) * d, z + Math.sin(b) * d, (1.7 - (i % 3) * .3) * a, .25, i); } }); },
     u(p) { ult(p, 2.3); ruido(1.8, .3, 3500); alvos(p).forEach(e => congelar(e, e.chefe ? 4.6 : 2.2)); const x = J.cx, z = J.cz; efeito(2.2, marca([...seq(9, .08, .76), .87], i => { if (i < 9) return tudo(10); J.flash = .9; J.treme = .8; p.poseFixa = 'baque'; for (const e of alvos(p)) { e.gelo = 0; e.frio = false; papel(e.x, 1, e.z, '#c9efff', 10); } tudo(62, { ky: 7, forte: true }); }), k => { const a = some(k); J.escuro = Math.max(J.escuro, .35 * a); for (let i = 0; i < 40; i++) { const d = 5 + (i % 4) * 2.4, b = i * 2.4; cristal(Math.cos(b) * d, Math.sin(b) * d, (1.2 + (i * 7) % 6 * .35) * a, .22, i); } for (let i = 0; i < 90; i++) D(M.esf, N(I, x + ((i * 1.7 + J.t * 9) % 24) - 12, 7 - ((i * .53 + J.t * 4) % 7), z + (i * 3.1) % 20 - 10, 0, 0, 0, .05 + i % 3 * .025), '#ffffff', 2, 0); }); } },
-  { nome: 'EXPLOSÃO', curto: 'EXPLOSÃO', aura: '#ffd23c', kn: 'Bomba de Bolso', kc: 3, ln: 'Pulo de Pólvora', lc: 4.5, un: 'TRÊS, DOIS, UM',
+  { nome: 'EXPLOSÃO', curto: 'EXPLOSÃO', aura: '#ffd23c', kn: 'Bomba de Bolso', kc: 3, un: 'TRÊS, DOIS, UM',
     k(p) { golpe(p, 'cima', .3); SFX.vento(); const s = Math.sin(p.yaw), c = Math.cos(p.yaw); tiro({ x: p.x + s * .4, y: 1.9, z: p.z + c * .4, vx: s * 4, vy: 3, vz: c * 4, peso: 17, vida: 3, dono: p, dano: 32, r: .35, tipo: 'bomba', cor: '#ff9a2e', explode: 2.4, quente: true }); },
-    l(p) { explodir(p.x, .4, p.z, 2.8, 27); p.est = 'livre'; p.vy = 11.5; p.vx = Math.sin(p.yaw) * 5; p.vz = Math.cos(p.yaw) * 5; p.inv = Math.max(p.inv, .5); },
     u(p) { ult(p, 2.4); const x = J.cx, z = J.cz; efeito(2.3, marca([...seq(9, .06, .68), .8], i => { if (i < 9) { const v = alvos(p), e = v.length && i % 3 !== 2 ? v[i % v.length] : null, [a, b] = e ? [e.x + rnd(-.6, .6), e.z + rnd(-.6, .6)] : sorteio(9); return explodir(a, .8, b, 2, 17, { emp: 1 }); } J.flash = 1.2; J.treme = 1; p.poseFixa = 'baque'; estouro(x, 1.5, z, 9); SFX.ult(); tudo(72, calor({ ky: 8, forte: true })); }), k => { if (k < .78) J.conta = [3 - Math.floor(k / .26), (k / .26) % 1]; }); } }
 ];
 
 /* ============================ JOGADORES ============================ */
 function novoJogador(i) { const vs = J.modo === 'versus', kit = J.kits[i].slice(); return { h: true, i, kit, slot: 0, cpu: J.n > 1 && i > 0 && ehCPU(i), nome: 'NINA ' + (i + 1), aura: PODERES[kit[0]].aura, forcaBase: vs ? .95 : .85, forca: vs ? .95 : .85, vidaMax: 120, r: .45, alt: 1.9, en: 0, combo: 0, comboT: 0, seq: 0, seqT: 0, pose: POSE.guarda.slice(), fase: 0, ...inicio(i) }; }
-function inicio(i) { const a = J.n === 1 ? 0 : i / J.n * TAU + Math.PI / 2, d = J.n === 1 ? 0 : J.modo === 'versus' ? 5 : 2; return { x: -Math.cos(a) * d, y: 0, z: Math.sin(a) * d, vx: 0, vy: 0, vz: 0, yaw: J.modo === 'versus' ? Math.atan2(Math.cos(a), -Math.sin(a)) : 0, vida: 120, est: 'livre', et: 0, comboN: 0, fila: false, acertou: false, inv: 1, dashCd: 0, escudo: 0, branco: 0, poseFixa: null, gelo: 0, frio: false, plana: 0, hist: [], cds: [[0, 0], [0, 0], [0, 0], [0, 0]], elo: 0, eloT: 0, ultimo: -1, usados: [], salvo: 0, dur: 0 }; }
-function trocarSlot(p) { if (p.kit.length < 2) return; p.slot = (p.slot + 1) % p.kit.length; p.aura = PODERES[p.kit[p.slot]].aura; anel(p.x, p.y + .9, p.z, 1.1, p.aura, .25); SFX.menu(); }
+function inicio(i) { const a = J.n === 1 ? 0 : i / J.n * TAU + Math.PI / 2, d = J.n === 1 ? 0 : J.modo === 'versus' ? 5 : 2; return { x: -Math.cos(a) * d, y: 0, z: Math.sin(a) * d, vx: 0, vy: 0, vz: 0, yaw: J.modo === 'versus' ? Math.atan2(Math.cos(a), -Math.sin(a)) : 0, vida: 120, est: 'livre', et: 0, comboN: 0, fila: false, acertou: false, inv: 1, dashCd: 0, escudo: 0, branco: 0, poseFixa: null, gelo: 0, frio: false, plana: 0, hist: [], cds: [[0], [0], [0], [0]], buf: '', bufT: 0, elo: 0, eloT: 0, ultimo: -1, usados: [], salvo: 0, dur: 0 }; }
 /* ELO: poderes diferentes em sequência aumentam a força */
 function elo(p) {
   const n = p.kit[p.slot]; if (p.eloT > 0 && n !== p.ultimo) p.elo = Math.min(4, p.elo + 1); else if (p.eloT <= 0) { p.elo = 1; p.usados = []; }
@@ -594,35 +586,36 @@ function cerebroCPU(p) { // também joga nos testes automáticos
   if (d > m) { p.cx = dx / d; p.cz = dz / d; } else if (n % 12 === 0) usar('soco');
   if (e.est === 'aviso' && e.et > .35 && d < 5 && n % 9 === 0) { p.cx = -dz / d; p.cz = dx / d; usar('dash'); }
   if (J.tiros.some(s => !s.dono && Math.hypot(s.x - p.x, s.z - p.z) < 1.8) && n % 6 === 0) usar('pulo');
-  const at = PODERES[p.kit[p.slot]]; if (d < 6 && n % 70 === 0) usar('k'); if (d < 4 && n % 95 === 0) usar('l'); if (n % 70 === 20) usar('troca'); if (p.en >= 100 && n % 15 === 0) usar('ult');
+  if (d < 6 && n % 45 === 0) usar('m' + ((n / 45 | 0) % p.kit.length + 1)); if (p.en >= 100 && n % 15 === 0) usar('ult');
 }
 function passoJogador(p, dt) {
   J.p = p; const T = teclasDe(p.i), trava = J.modo === 'versus' && J.espera > 0, ap = a => !trava && foi(...T[a]);
   p.comboT -= dt; p.seqT -= dt; p.branco -= dt; if (p.comboT <= 0) p.combo = 0;
   if (p.gelo > 0 && p.est !== 'caido') { p.gelo -= dt; p.inv -= dt; p.vx = p.vz = 0; return; }
   if (p.est !== 'caido') { p.hist.push({ x: p.x, y: p.y, z: p.z, vida: p.vida }); if (p.hist.length > 180) p.hist.shift(); }
-  p.et += dt; p.inv -= dt; p.dashCd -= dt; p.escudo -= dt; p.eloT -= dt; p.plana -= dt; for (const c of p.cds) { c[0] -= dt; c[1] -= dt; } if (p.eloT <= 0) { p.elo = 0; p.forca = p.forcaBase; }
+  p.et += dt; p.inv -= dt; p.dashCd -= dt; p.escudo -= dt; p.eloT -= dt; p.plana -= dt; for (const c of p.cds) c[0] -= dt; if (p.eloT <= 0) { p.elo = 0; p.forca = p.forcaBase; }
   let mx = 0, mz = 0;
-  if (!trava) { if (p.cpu || J.robo) { cerebroCPU(p); mx = p.cx; mz = p.cz; } else { mx = (segura(T.dir) ? 1 : 0) - (segura(T.esq) ? 1 : 0) + PAD.eixo[p.i][0]; mz = (segura(T.baixo) ? 1 : 0) - (segura(T.cima) ? 1 : 0) + PAD.eixo[p.i][1]; } }
+  if (!trava) { if (p.cpu || J.robo) { cerebroCPU(p); mx = p.cx; mz = p.cz; } else { mx = eixoT(T.dir, T.esq) + PAD.eixo[p.i][0]; mz = eixoT(T.baixo, T.cima) + PAD.eixo[p.i][1]; } }
   const ml = Math.hypot(mx, mz); if (ml > 1) { mx /= ml; mz /= ml; } const anda = ml > .15, chao = p.y <= .01, dir = Math.atan2(mx, mz);
+  /* o comando fica guardado um instante: apertar um pouco antes da hora também vale */
+  p.bufT -= dt; for (const a of ['soco', 'pulo', 'm1', 'm2', 'm3', 'm4', 'dash', 'ult']) if (ap(a)) { p.buf = a; p.bufT = .25; }
+  const quer = a => p.bufT > 0 && p.buf === a, usou = () => { p.bufT = 0; p.buf = ''; };
   let alvo = 'guarda', vel = 12;
   if (p.est === 'livre' || (p.est === 'soco' && p.et > .12)) {
-    if (ap('troca')) trocarSlot(p); const P = PODERES[p.kit[p.slot]], c = p.cds[p.slot];
-    if (ap('ult') && p.en >= 100 && !J.corte) { p.en = 0; p.vx = p.vz = 0; elo(p); J.corte = { t: 0, p, P }; SFX.ult(); return; }
-    if (ap('dash') && p.dashCd <= 0) { p.est = 'dash'; p.et = 0; p.dashCd = .65; p.inv = Math.max(p.inv, .28); if (anda) p.yaw = dir; p.vx = Math.sin(p.yaw) * 17; p.vz = Math.cos(p.yaw) * 17; p.vy = 0; poeira(p.x, p.z); SFX.vento(); }
-    else if (ap('k') && c[0] <= 0) { c[0] = P.kc; if (anda) p.yaw = dir; mirar(p, !anda); p.vx = p.vz = 0; elo(p); P.k(p); }
-    else if (ap('l') && c[1] <= 0) { c[1] = P.lc; if (anda) p.yaw = dir; mirar(p, !anda); p.vx = p.vz = 0; elo(p); P.l(p); }
+    if (quer('ult') && p.en >= 100 && !J.corte) { usou(); const P = PODERES[p.kit[p.slot]]; p.en = 0; p.vx = p.vz = 0; elo(p); J.corte = { t: 0, p, P }; SFX.ult(); return; }
+    if (quer('dash') && p.dashCd <= 0) { usou(); p.est = 'dash'; p.et = 0; p.dashCd = .65; p.inv = Math.max(p.inv, .28); if (anda) p.yaw = dir; p.vx = Math.sin(p.yaw) * 17; p.vz = Math.cos(p.yaw) * 17; p.vy = 0; poeira(p.x, p.z); SFX.vento(); }
+    else for (let i = 0; i < p.kit.length; i++) if (quer('m' + (i + 1)) && p.cds[i][0] <= 0) { usou(); const P = PODERES[p.kit[i]]; p.slot = i; p.aura = P.aura; p.cds[i][0] = P.kc; if (anda) p.yaw = dir; mirar(p, !anda); p.vx *= .4; p.vz *= .4; elo(p); P.k(p); break; }
   }
   if (p.est === 'livre') {
-    const k = 1 - Math.exp(-dt * 14); p.vx = lerp(p.vx, mx * 6.6, k); p.vz = lerp(p.vz, mz * 6.6, k); if (anda) p.yaw += difAng(dir, p.yaw) * (1 - Math.exp(-dt * 18));
-    if (ap('pulo') && chao) { p.vy = 9; poeira(p.x, p.z); SFX.vento(); } if (ap('soco')) socar(p, 0, anda ? dir : null);
+    const k = 1 - Math.exp(-dt * (!chao ? 9 : anda ? 22 : 30)); p.vx = lerp(p.vx, mx * 7.4, k); p.vz = lerp(p.vz, mz * 7.4, k); if (anda) p.yaw += difAng(dir, p.yaw) * (1 - Math.exp(-dt * 26));
+    if (quer('pulo') && chao) { usou(); p.vy = 9; poeira(p.x, p.z); SFX.vento(); } if (quer('soco')) { usou(); socar(p, 0, anda ? dir : null); }
   } else if (p.est === 'soco') {
-    if (ap('soco')) p.fila = true; p.vx *= Math.exp(-dt * 8); p.vz *= Math.exp(-dt * 8); const f = p.comboN === 2, tH = f ? .13 : .07;
-    if (!p.acertou && p.et >= tH) { p.acertou = true; const n = area(p.x, p.z, f ? 2.3 : 1.9, f ? 22 : 11, { yaw: p.yaw, ang: 1.15, emp: f ? 9 : 2, ky: f ? 4.5 : .6, forte: f }); if (n && !chao) p.vy = 2.5; }
-    alvo = p.et < tH * .6 ? 'prep' : ['soco1', 'soco2', 'chute'][p.comboN]; vel = 38; if (p.et >= (f ? .4 : .24)) { if (p.fila && p.comboN < 2) socar(p, p.comboN + 1, anda ? dir : null); else p.est = 'livre'; }
-  } else if (p.est === 'golpe') { alvo = p.poseFixa; vel = 30; p.vx *= Math.exp(-dt * 9); p.vz *= Math.exp(-dt * 9); if (p.et > p.dur) p.est = 'livre'; }
+    if (quer('soco')) { usou(); p.fila = true; } if (quer('pulo') && chao && p.et > .12) { usou(); p.est = 'livre'; p.fila = false; p.vy = 9; poeira(p.x, p.z); SFX.vento(); } p.vx *= Math.exp(-dt * 8); p.vz *= Math.exp(-dt * 8); const f = p.comboN === 2, tH = f ? .13 : .07;
+    if (p.est === 'soco' && !p.acertou && p.et >= tH) { p.acertou = true; const n = area(p.x, p.z, f ? 2.3 : 1.9, f ? 22 : 11, { yaw: p.yaw, ang: 1.15, emp: f ? 9 : 2, ky: f ? 4.5 : .6, forte: f }); if (n && !chao) p.vy = 2.5; }
+    alvo = p.et < tH * .6 ? 'prep' : ['soco1', 'soco2', 'chute'][p.comboN]; vel = 38; if (p.est === 'soco' && p.et >= (f ? .4 : .24)) { if (p.fila && p.comboN < 2) socar(p, p.comboN + 1, anda ? dir : null); else p.est = 'livre'; } else if (anda && !p.fila && !f && p.et > .17) p.est = 'livre';
+  } else if (p.est === 'golpe') { alvo = p.poseFixa; vel = 30; const k = 1 - Math.exp(-dt * 9); p.vx = lerp(p.vx, mx * 3, k); p.vz = lerp(p.vz, mz * 3, k); if (p.et > p.dur) p.est = 'livre'; } // dá para andar devagar soltando magia
   else if (p.est === 'ult') { alvo = p.poseFixa; vel = 24; p.vx = p.vz = 0; p.inv = .5; if (p.et > p.dur) p.est = 'livre'; }
-  else if (p.est === 'dash') { alvo = 'dash'; vel = 40; if ((J.quadro & 1) === 0) J.part.push({ x: p.x, y: p.y, z: p.z, t: 0, vida: .22, m: 'rastro', p, yaw: p.yaw, pose: p.pose.slice() }); if (p.et > .17) { p.est = 'livre'; p.vx *= .35; p.vz *= .35; } }
+  else if (p.est === 'dash') { alvo = 'dash'; vel = 40; if ((J.quadro & 1) === 0) J.part.push({ x: p.x, y: p.y, z: p.z, t: 0, vida: .22, m: 'rastro', p, yaw: p.yaw, pose: p.pose.slice() }); if (p.et > .17) { p.est = 'livre'; p.vx *= .45; p.vz *= .45; } }
   else if (p.est === 'mergulho') { if (p.vy < 0) { p.vy -= 45 * dt; p.poseFixa = 'baque'; } alvo = p.poseFixa; vel = 30; if (chao && p.et > .12) { anel(p.x, .1, p.z, 4.2, '#ff5a7d'); anel(p.x, .15, p.z, 2.6, '#3aa0d8'); poeira(p.x, p.z, 14); J.treme = .45; area(p.x, p.z, 3.4, 32, { emp: 6, ky: 7, forte: true }); golpe(p, 'baque', .25); SFX.forte(); } }
   else if (p.est === 'dor') { alvo = 'dor'; vel = 30; p.vx *= Math.exp(-dt * 4); p.vz *= Math.exp(-dt * 4); if (p.et > .35) p.est = 'livre'; }
   else if (p.est === 'caido') { alvo = 'caido'; vel = 9; p.vx *= Math.exp(-dt * 4); p.vz *= Math.exp(-dt * 4); if (J.modo === 'equipe') { const q = J.ps.find(o => o !== p && o.est !== 'caido' && Math.hypot(o.x - p.x, o.z - p.z) < 1.8); p.salvo = q ? p.salvo + dt / 2.5 : Math.max(0, p.salvo - dt); if (p.salvo >= 1) levantar(p, .35); } }
@@ -892,7 +885,15 @@ function camera(dt) {
   else if (J.tela === 'jogadores') Object.assign(a, { x: 0, y: 1.7, z: 5 + J.n * .85, tx: 0, ty: .7, tz: 0, fov: .75 }); else if (J.tela === 'kit') Object.assign(a, { x: 0, y: 1.35, z: 7.6, tx: 0, ty: -.15, tz: 0, fov: .75 });
   else if (J.filme) { const t = J.filme.t, e = J.inim[0]; v = t < .1 ? 60 : 3; if (t < 1.7) Object.assign(a, { x: e.x - 3, y: 1, z: e.z + 11, tx: e.x, ty: 5, tz: e.z }); else if (t < 4) Object.assign(a, { x: e.x + Math.sin(t * .4) * 4, y: 2.4, z: e.z + 10 - (t - 1.7) * 1.3, tx: e.x, ty: 2.8, tz: e.z }); else Object.assign(a, { x: e.x, y: 1.5, z: e.z + (t < 5.1 ? 11 : 9.2), tx: e.x, ty: 2.9, tz: e.z }); }
   else if (J.corte) { const { t, p } = J.corte, q = p.yaw + .5 - t * .5; v = 14; Object.assign(a, { x: p.x + Math.sin(q) * 2.7, y: p.y + 1.6, z: p.z + Math.cos(q) * 2.7, tx: p.x + Math.cos(q) * .55, ty: p.y + 1.42, tz: p.z - Math.sin(q) * .55, fov: .62 }); }
-  else { const g1 = (vivos().length ? vivos() : J.ps), ch = J.inim.find(e => e.chefe), pts = g1.map(p => [p.x, p.z]); if (ch) pts.push([ch.x, ch.z]); const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, z = (Math.min(...zs) + Math.max(...zs)) / 2, ex = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...zs) - Math.min(...zs)) * 1.75), d = clamp(10 + ex * .66 + (ch ? 2 : 0), 10.5, 26); Object.assign(a, { x: x * .85, y: d * .62, z: z * .8 + d * .8, tx: x * .9, ty: ch ? 1.3 : .7, tz: z * .85 - .4 }); if (J.tela !== 'luta') Object.assign(a, { x: x + Math.sin(J.tt * .4) * 5, y: 2.6, z: z + 6.5, tx: x, ty: .9, tz: z }); }
+  else {
+    /* cada aparelho segue o próprio jogador; com várias pessoas na mesma tela, enquadra todas */
+    const eu = NET.jogo ? J.ps[NET.eu] : J.ps.every((p, i) => !i || p.cpu) ? J.ps[0] : null, ch = J.inim.find(e => e.chefe);
+    if (eu && eu.est !== 'caido' && J.tela === 'luta') {
+      v = 7; let lx = 0, lz = 0, longe = 0; for (const o of [...J.inim, ...J.ps]) { if (o === eu || o.morto || o.est === 'caido') continue; const dx = o.x - eu.x, dz = o.z - eu.z, q = Math.hypot(dx, dz); if (q < 11 || o.chefe) { const w = (o.chefe ? .34 : .1) * Math.min(1, 9 / (q || 1)); lx += dx * w; lz += dz * w; longe = Math.max(longe, o.chefe ? q : Math.min(q, 8)); } }
+      const m = Math.hypot(lx, lz), k = m > 3.2 ? 3.2 / m : 1, x = eu.x + lx * k + eu.vx * .13, z = eu.z + lz * k + eu.vz * .1, d = clamp(9.5 + longe * .5 + (ch ? 2 : 0), 11, 17.5); Object.assign(a, { x: x * .95, y: d * .64, z: z * .93 + d * .78, tx: x, ty: ch ? 1.3 : .8, tz: z - .3 });
+    } else {
+      const g1 = (vivos().length ? vivos() : J.ps), pts = g1.map(p => [p.x, p.z]); if (ch) pts.push([ch.x, ch.z]); const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, z = (Math.min(...zs) + Math.max(...zs)) / 2, ex = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...zs) - Math.min(...zs)) * 1.75), d = clamp(10 + ex * .66 + (ch ? 2 : 0), 10.5, 26); Object.assign(a, { x: x * .85, y: d * .62, z: z * .8 + d * .8, tx: x * .9, ty: ch ? 1.3 : .7, tz: z * .85 - .4 }); if (J.tela !== 'luta') Object.assign(a, { x: x + Math.sin(J.tt * .4) * 5, y: 2.6, z: z + 6.5, tx: x, ty: .9, tz: z }); }
+  }
   const k = 1 - Math.exp(-dt * v); for (const c in a) cam[c] = lerp(cam[c], a[c], k);
 }
 /* ---------- Textos e painéis (2D por cima do 3D) ---------- */
@@ -904,12 +905,12 @@ function painel(p) { // no toque os painéis sobem, para os dedos não cobrirem
   if (!TOQ.on) return painelBase(p); const s = J.n > 2 ? .8 : 1; g.save(); g.translate(16 + p.i * (J.n > 2 ? 252 : 316), 8); g.scale(s, s); g.translate(-(J.n === 1 ? 20 : 16 + p.i * 316), -594); painelBase(p); g.restore();
 }
 function painelBase(p) {
-  const w = 300, x = J.n === 1 ? 20 : 16 + p.i * 316, y = 594, c = CORJ[p.i], cheio = p.en >= 100, nm = nomes(p.i), P = PODERES[p.kit[p.slot]], cd = p.cds[p.slot]; g.globalAlpha = p.est === 'caido' ? .55 : 1;
+  const w = 300, x = J.n === 1 ? 20 : 16 + p.i * 316, y = 594, c = CORJ[p.i], cheio = p.en >= 100, nm = nomes(p.i), P = PODERES[p.kit[p.slot]]; g.globalAlpha = p.est === 'caido' ? .55 : 1;
   poli([x + 8, y, x + w, y, x + w - 8, y + 114, x, y + 114], 'rgba(27,20,32,.82)', 0); poli([x + 8, y, x + 44, y, x + 41, y + 44, x + 5, y + 44], c, 4); escrever('J' + (p.i + 1), x + 25, y + 32, 25, INK); if (p.cpu && !TOQ.on) escrever('CPU', x + w - 14, y - 6, 17, c, 'right', 5);
   barra(x + 54, y + 7, 226, 17, p.vida / p.vidaMax, p.vida / p.vidaMax < .3 ? '#ff4b3e' : '#7ed957'); barra(x + 53, y + 31, 226, 9, p.en / 100, cheio && J.t % .3 < .15 ? '#fff' : '#ffc22e', 4);
-  p.kit.forEach((n, i) => { const at = i === p.slot, q = PODERES[n], cx = x + 7 + i * 72, d = p.cds[i]; poli([cx + 3, y + 51, cx + 68, y + 51, cx + 65, y + 73, cx, y + 73], at ? q.aura : '#3a3042', at ? 3 : 0); escrever(q.curto, cx + 34, y + 68, 14, at ? INK : q.aura, 'center', 0, 0, 58); [0, 1].forEach(m => oval(cx + 57 - m * 9, y + 51, 3.6, d[m] > 0 ? '#6a5a70' : '#8cf08a', 1.5)); });
-  if (p.est === 'caido') escrever(J.modo === 'equipe' ? 'CAIU! CHEGUEM PERTO PARA SALVAR' : 'CAIU!', x + w / 2, y + 98, 17, '#ff8a7e'); else if (cheio) escrever(`${semTecla(p) ? '' : nm.ult + ': '}${P.un}!`, x + w / 2, y + 99, 20, '#ffd23c', 'center', 4, 0, w - 24);
-  else [[nm.k, P.kn, cd[0], P.kc], [nm.l, P.ln, cd[1], P.lc]].forEach(([t, s, r, tot], i) => { const cx = x + 7 + i * 144; g.fillStyle = '#3a3042'; g.fillRect(cx, y + 81, 138, 26); g.fillStyle = P.aura; g.globalAlpha *= .35; g.fillRect(cx, y + 81, 138 * (1 - Math.max(0, r) / tot), 26); g.globalAlpha = p.est === 'caido' ? .55 : 1; if (!semTecla(p)) escrever(t, cx + 13, y + 100, 18, '#ffd23c', 'center', 3); escrever(s, cx + (semTecla(p) ? 8 : 28), y + 100, 14, '#fff', 'left', 3, 0, semTecla(p) ? 124 : 104); }); g.globalAlpha = 1;
+  p.kit.forEach((n, i) => { const at = i === p.slot, q = PODERES[n], cx = x + 7 + i * 72, r = Math.max(0, p.cds[i][0]) / q.kc, tec = !semTecla(p); g.fillStyle = '#3a3042'; g.fillRect(cx, y + 47, 68, 41); g.fillStyle = q.aura; g.fillRect(cx, y + 47, 68 * (1 - r), 41); if (r > 0) { g.fillStyle = 'rgba(27,20,32,.55)'; g.fillRect(cx, y + 47, 68, 41); } if (at) { g.lineWidth = 3; g.strokeStyle = '#fff'; g.strokeRect(cx + 1, y + 48, 66, 39); } if (tec) escrever(nm['m' + (i + 1)], cx + 34, y + 66, 19, r > 0 ? '#cbbfd0' : INK); escrever(q.curto, cx + 34, y + (tec ? 82 : 74), tec ? 13 : 15, r > 0 ? '#cbbfd0' : INK, 'center', 0, 0, 62); });
+  if (p.est === 'caido') escrever(J.modo === 'equipe' ? 'CAIU! CHEGUEM PERTO PARA SALVAR' : 'CAIU!', x + w / 2, y + 105, 16, '#ff8a7e'); else if (cheio) escrever(`${semTecla(p) ? '' : nm.ult + ': '}${P.un}!`, x + w / 2, y + 107, 19, '#ffd23c', 'center', 4, 0, w - 24);
+  else escrever(P.kn, x + w / 2, y + 105, 15, P.aura); g.globalAlpha = 1;
   if (p.combo > 2) escrever(p.combo + ' GOLPES', x + 6, TOQ.on ? y + 144 : y - 10, 26 + Math.max(0, p.comboT - 1.85) * 70, c, 'left', 7, .15); if (p.elo > 1) escrever('ELO x' + p.elo, x + w - 12, TOQ.on ? y + 144 : y - (p.cpu ? 28 : 10), 24, p.aura, 'right', 6, .15);
 }
 function mapa() {
@@ -926,7 +927,7 @@ function hud() {
   for (const p of J.ps) if (J.n > 1) { const [x, y] = proj(p.x, p.y + 2.25, p.z); escrever(NET.jogo && p.i === NET.eu ? 'VOCÊ' : NET.jogo && J.nomes[p.i] || 'J' + (p.i + 1), x, y, 21, CORJ[p.i], 'center', 5); }
   if (J.aviso > 0) { const k = J.aviso / 1.9, x = k > .85 ? (k - .85) * 6000 : k < .15 ? -(.15 - k) * 6000 : 0, ch = !vs && ONDAS[J.onda] && TIPOS[ONDAS[J.onda][0]].chefe; poli([x - 420, 230, x + W + 420, 195, x + W + 420, 310, x - 420, 345], ch ? '#a6241c' : INK, 0); escrever(vs ? (k < .45 ? 'LUTEM!' : 'ROUND ' + J.round) : ch ? ch : 'FASE ' + (J.onda + 1), W / 2 + x, vs || ch ? 300 : 272, ch ? Math.min(84, 1500 / ch.length) : vs ? 84 : 62, ch ? '#ffd23c' : '#fff', 'center', 12, .2); if (!vs && !ch) escrever(FASES[J.onda][0], W / 2 + x, 316, 34, '#ffd23c', 'center', 6, .2); }
   if (!vs && !J.inim.length && J.espera > 0 && J.onda < 9 && vivos().length) mapa(); if (vs && J.koT > 0) escrever(vivos().length ? 'NOCAUTE!' : 'EMPATE!', W / 2, 290, 130 * (1 + Math.max(0, .2 - J.koT) * 4), '#ffd23c', 'center', 20, .2);
-  if (!T && J.tempo < 16 && (vs || J.onda <= 0) && J.inim.length + (vs ? 1 : 0)) J.ps.forEach(p => { if (semTecla(p)) return; const n = nomes(p.i), x = J.n === 1 ? 340 : 166 + p.i * 316, al = J.n === 1 ? 'left' : 'center'; [`${n.mover} andar   ${n.pulo} pular   ${n.soco} bater`, `${n.dash} esquivar   ${n.troca} troca poder`].forEach((t, i) => escrever(t, x, (J.n === 1 ? 660 : 500) + i * 23, J.n === 1 ? 21 : 17, CORJ[p.i], al, 6)); });
+  if (!T && J.tempo < 16 && (vs || J.onda <= 0) && J.inim.length + (vs ? 1 : 0)) J.ps.forEach(p => { if (semTecla(p)) return; const n = nomes(p.i), x = J.n === 1 ? 340 : 166 + p.i * 316, al = J.n === 1 ? 'left' : 'center'; [`${n.mover} andar   ${n.pulo} pular   ${n.soco} bater`, `${n.dash} esquivar   ${n.m1} ${n.m2} ${n.m3} ${n.m4} magias   ${n.ult} supremo`].forEach((t, i) => escrever(t, x, (J.n === 1 ? 660 : 500) + i * 23, J.n === 1 ? 21 : 17, CORJ[p.i], al, 6)); });
 }
 function linhasVel(a, cx = W / 2, cy = H / 2) { g.globalAlpha = a; g.fillStyle = '#fff'; for (let i = 0; i < 46; i++) { const b = i / 46 * TAU + rnd(-.05, .05), r = rnd(330, 500), l = .012 + Math.random() * .02; g.beginPath(); g.moveTo(cx + Math.cos(b) * r, cy + Math.sin(b) * r); g.lineTo(cx + Math.cos(b - l) * 1100, cy + Math.sin(b - l) * 1100); g.lineTo(cx + Math.cos(b + l) * 1100, cy + Math.sin(b + l) * 1100); g.fill(); } g.globalAlpha = 1; }
 function moldura(a, b, cor) { g.fillStyle = 'rgba(15,8,18,.45)'; g.fillRect(-OX, 0, W + 2 * OX, H); poli([-370, 150, W + 370, 90, W + 370, 290, -370, 350], cor, 10); escrever(a, W / 2, 265, 130, '#fff', 'center', 18, .18); escrever(b, W / 2, 400, 30, '#fff', 'center', 8); }
@@ -944,7 +945,7 @@ function tela2D() {
       PODERES.forEach((q, i) => { const y = 362 + i * 21, s = J.pods[j] === i && !cpu, n = kit.indexOf(i); if (s) { g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x0 + 4, y, lw - 8, 21); } oval(x0 + 18, y + 11, 7, n >= 0 ? q.aura : '#3a3042', 1.5); if (n >= 0) escrever(n + 1, x0 + 18, y + 16, 13, INK); escrever(q.nome, x0 + 34, y + 17, 17, n >= 0 ? q.aura : s ? '#fff' : '#b9adbd', 'left'); });
       if (cpu) { escrever('PRONTA', x, 680, 24, '#8cf08a'); continue; } poli([x0 + 8, 641, x0 + lw - 8, 641, x0 + lw - 8, 687, x0 + 8, 687], J.prontos[j] ? '#8cf08a' : '#3a3042', 0); escrever(J.prontos[j] ? 'PRONTA!' : `${nm.soco} pega/tira    ${nm.pulo} pronta`, x, 671, 21, J.prontos[j] ? INK : '#fff', 'center', 0, 0, lw - 30);
     }
-    const q = PODERES[J.pods[0]]; escrever(J.n === 1 ? `${q.kn}  /  ${q.ln}  /  ${q.un}` : 'W/S, setas ou 8/5 do teclado numérico escolhem   ESC volta', W / 2, 712, 18, J.n === 1 ? q.aura : '#fff', 'center', 5);
+    const q = PODERES[J.pods[0]]; escrever(J.n === 1 ? `Poder: ${q.kn}     Supremo: ${q.un}` : 'W/S, setas ou 8/5 do teclado numérico escolhem   ESC volta', W / 2, 712, 18, J.n === 1 ? q.aura : '#fff', 'center', 5);
   } else {
     if (J.filme) { const t = J.filme.t, b = 80 * Math.min(1, t * 2, (FILME - t) * 4); g.fillStyle = '#000'; g.fillRect(-OX, 0, W + 2 * OX, b); g.fillRect(-OX, H - b, W + 2 * OX, b); if (t > 5.1 && t < 6.3) linhasVel(.45); if (t > 5.4) { const x = lerp(W, 0, 1 - (1 - clamp((t - 5.4) / .25, 0, 1)) ** 3) + (t > 6.9 ? (t - 6.9) * 5000 : 0); poli([x - 380, 498, x + W + 400, 470, x + W + 400, 590, x - 380, 618], '#a6241c', 9); escrever('RAINHA CARCOMA', W / 2 + x, 577, 92, '#ffd23c', 'center', 15, .18); escrever('A QUE ROEU O SOL', W / 2 + x, 610, 25, '#fff', 'center', 7); } if (!TOQ.on) escrever('ENTER pula', W - 24, H - 18, 20, '#fff', 'right'); }
     else if (J.corte) { const { t, P } = J.corte; linhasVel(.4); if (t > .15) { const x = lerp(W, 0, Math.min(1, (t - .15) * 6)) + (t > 1 ? (t - 1) * 8000 : 0); poli([x - 370, 540, x + W + 380, 505, x + W + 380, 625, x - 370, 660], P.aura, 10); escrever(P.un, W / 2 + x, 618, Math.min(92, 1500 / P.un.length), '#fff', 'center', 18, .2); } }
@@ -956,9 +957,10 @@ function tela2D() {
   desRede();
   if (PAD.msgT > 0) { poli([W / 2 - 200, 100, W / 2 + 210, 100, W / 2 + 200, 146, W / 2 - 210, 146], INK, 5); escrever(PAD.msg, W / 2, 133, 28, '#8cf08a'); }
 }
+let vez2D = 0;
 function desenhar(dt = 1 / 60) {
   usadas = 0;  camera(dt); const b = { x: cam.x, y: cam.y, z: cam.z, tx: cam.tx, ty: cam.ty }; if (J.treme > .01 && !CFG.semTremor && !J.pausa && J.tela !== 'kit') { const s = J.treme * .45, x = rnd(-s, s), y = rnd(-s, s); cam.x += x; cam.tx += x; cam.y += y; cam.ty += y; }
-  cam.vp = mul(perspectiva(cam.fov, ASP, .3, 160), olhar(cam.x, cam.y, cam.z, cam.tx, cam.ty, cam.tz)); cena3D(); renderizar(cena(), clamp(J.escuro, 0, .8)); tela2D(); Object.assign(cam, b);
+  cam.vp = mul(perspectiva(cam.fov, ASP, .3, 160), olhar(cam.x, cam.y, cam.z, cam.tx, cam.ty, cam.tz)); LODR = J.tela !== 'luta' || J.corte || J.filme ? .003 : NIVEL > 1 ? .09 : MOVEL ? .045 : .024; cena3D(); renderizar(cena(), clamp(J.escuro, 0, .8)); if (!(NIVEL > 0 && J.tela === 'luta' && !J.filme && !J.corte && !J.pausa && vez2D++ % 2)) tela2D(); Object.assign(cam, b);
 }
 let ant = 0, acum = 0;
 function quadro(t) { requestAnimationFrame(quadro); const d = Math.min(.05, (t - ant) / 1000 || 0); medir((t - ant) / 1000); ant = t; NET.desenho = performance.now(); desToque(); desBotoes(); if (NET.parado) return; lerPads(); if (PAINEL) capturarBotao(); if (NET.jogo) { quadroRede(d); desenhar(d); return; } if (PAINEL) { aperto.clear(); desenhar(d); return; } acum += d; while (acum >= 1 / 60) { passo(1 / 60); acum -= 1 / 60; } desenhar(d); }
@@ -969,8 +971,8 @@ requestAnimationFrame(quadro);
    Conexão direta (WebRTC) entre os jogadores. O dono da sala junta os
    comandos de todos e envia quadro a quadro; cada computador roda a mesma
    luta com o mesmo sorteio. Uma conferência periódica corrige diferenças. */
-const VERSAO = 'qm3d-4', LINK = 'https://leonardo-prado-aot.github.io/quebra-monstro-3d/', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
-const GOLPES = ['pulo', 'soco', 'k', 'l', 'ult', 'dash', 'troca'];
+const VERSAO = 'qm3d-5', LINK = 'https://leonardo-prado-aot.github.io/quebra-monstro-3d/', LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+const GOLPES = ACOES.slice(4);
 Object.assign(NET, { papel: null, eu: 0, desenho: 0, sem: 1, ap: new Set(), fila: [], cmds: [], f: 0, hash: null, hashes: {}, bits: 0, eixo: [0, 0], acum: 0, conv: [], correio: null, cod: '', casa: null, tipo: 0, cpus: 0, ocupado: false, erro: false, ping: 0, ultimo: 0, sala: null, msg: '', codigo: '', salvo: null });
 const kitValido = k => Array.isArray(k) ? [...new Set(k.filter(n => Number.isInteger(n) && n >= 0 && n < PODERES.length))].slice(0, 4) : [];
 const meuKit = () => { const k = kitValido(CFG.kitRede); return k.length ? k : [8, 10, 11, 12]; };
@@ -1084,8 +1086,8 @@ function sairRede() { const cs = [...NET.conv, NET.casa]; if (NET.correio) NET.c
 function deixarLuta() { if (NET.papel === 'dono') { pararRede(); avisarSala(); NET.msg = ''; } else { sairRede(); NET.msg = 'Você saiu da sala.'; } abrirPainel('online'); }
 function colher() { // junta os comandos deste computador
   if (!PAINEL) {
-    GOLPES.forEach((a, i) => { if (foi(...SOLO[a])) NET.bits |= 1 << i; }); if (foi('KeyP') || (J.tela === 'luta' && foi('Escape'))) NET.bits |= 128; if (foi('Enter')) NET.bits |= 256;
-    const sai = (J.tela === 'luta' && J.pausa && foi('KeyR')) || (J.tela !== 'luta' && foi('Escape')); let x = (segura(SOLO.dir) ? 1 : 0) - (segura(SOLO.esq) ? 1 : 0) + PAD.eixo[0][0], z = (segura(SOLO.baixo) ? 1 : 0) - (segura(SOLO.cima) ? 1 : 0) + PAD.eixo[0][1]; NET.eixo = [clamp(Math.round(x * 100), -100, 100), clamp(Math.round(z * 100), -100, 100)]; aperto.clear(); if (sai) { deixarLuta(); return false; }
+    GOLPES.forEach((a, i) => { if (foi(...SOLO[a])) NET.bits |= 1 << i; }); if (foi('KeyP') || (J.tela === 'luta' && foi('Escape'))) NET.bits |= 256; if (foi('Enter')) NET.bits |= 512;
+    const sai = (J.tela === 'luta' && J.pausa && foi('KeyR')) || (J.tela !== 'luta' && foi('Escape')); let x = eixoT(SOLO.dir, SOLO.esq) + PAD.eixo[0][0], z = eixoT(SOLO.baixo, SOLO.cima) + PAD.eixo[0][1]; NET.eixo = [clamp(Math.round(x * 100), -100, 100), clamp(Math.round(z * 100), -100, 100)]; aperto.clear(); if (sai) { deixarLuta(); return false; }
   } else { NET.eixo = [0, 0]; aperto.clear(); } return true;
 }
 const arr = n => Math.round(n * 100) / 100;
@@ -1093,7 +1095,7 @@ const resumo = () => [J.onda, J.inim.length, J.pontos, ...J.ps.flatMap(p => [arr
 const CAMPOS = ['tela', 'tt', 'onda', 'espera', 'stop', 'pontos', 'tempo', 'rounds', 'round', 'koT', 'vencedor', 'aviso', 'arena', 'quadro', 't', 'pausa', 'cx', 'cz'];
 function limparSync() { J.fx = []; J.tiros = []; J.ps.forEach(p => { p.hist = []; }); J.inim.forEach(e => { e.queima = false; }); }
 function executar(b) {
-  const [f, ins, cmds, h] = b; NET.f = f; const fis = [...aperto]; aperto.clear(); for (const k of NET.ap) aperto.add(k); PAD.eixo.forEach((e, j) => { const v = ins[j * 3] | 0; GOLPES.forEach((a, i) => { if (v & 1 << i) aperto.add('P' + j + a); }); if (v & 128) aperto.add('KeyP'); if (v & 256) aperto.add('Enter'); e[0] = (ins[j * 3 + 1] || 0) / 100; e[1] = (ins[j * 3 + 2] || 0) / 100; });
+  const [f, ins, cmds, h] = b; NET.f = f; const fis = [...aperto]; aperto.clear(); for (const k of NET.ap) aperto.add(k); PAD.eixo.forEach((e, j) => { const v = ins[j * 3] | 0; GOLPES.forEach((a, i) => { if (v & 1 << i) aperto.add('P' + j + a); }); if (v & 256) aperto.add('KeyP'); if (v & 512) aperto.add('Enter'); e[0] = (ins[j * 3 + 1] || 0) / 100; e[1] = (ins[j * 3 + 2] || 0) / 100; });
   let sync = false; for (const c of cmds || []) { if (c[0] === 'c' && J.ps[c[1]]) { J.cpu[c[1]] = true; J.ps[c[1]].cpu = true; } if (c[0] === 's') sync = true; }
   comSorteio(() => passo(1 / 60)); NET.ap = new Set(aperto); aperto.clear(); for (const k of fis) aperto.add(k); if (sync) limparSync();
   if (NET.papel === 'convidado') { if (h && NET.hashes[h[0]] !== undefined && NET.hashes[h[0]] !== h[1] && f - NET.pediu > 120) { NET.pediu = f; NET.trocas = (NET.trocas || 0) + 1; enviar(NET.casa, { t: 'dif' }); } if (f % 60 === 0) NET.hashes = { [f]: resumo() }; } else if (f % 60 === 0) NET.hash = [f, resumo()];
@@ -1129,9 +1131,9 @@ let avisoCop = '', codDig = '', verPod = false;
 function copiar(t) { const ok = () => { avisoCop = 'Link copiado!'; desPainel(); setTimeout(() => { avisoCop = ''; if (PAINEL) desPainel(); }, 1800); }, plano = () => { const a = document.getElementById('link'); if (a) { a.select(); if (document.execCommand('copy')) ok(); } }; navigator.clipboard ? navigator.clipboard.writeText(t).then(ok, plano) : plano(); }
 const cartao = (i, nome, info, acao, vazio) => el('li', { className: vazio ? 'vago' : '', style: `--c:${CORJ[i]}` }, el('b', {}, 'J' + (i + 1)), el('span', { className: 'nm' }, nome), el('small', {}, info), acao);
 function campoNome() { return el('label', { className: 'nome' }, 'Seu nome', el('input', { id: 'nome', maxLength: 12, value: CFG.nome || '', placeholder: 'Jogador', autocomplete: 'off', oninput: e => { CFG.nome = e.target.value; salvarCFG(); }, onchange: () => { NET.papel === 'convidado' ? enviar(NET.casa, { t: 'nome', nome: meuNome() }) : avisarSala(); } })); }
-const listaPoderes = (k, muda) => el('div', { className: 'pod' }, ...PODERES.map((q, i) => bot(q.nome, () => muda(i), k.includes(i) ? 'sim' : '')));
+const listaPoderes = (k, muda) => el('div', { className: 'pod' }, ...PODERES.map((q, i) => bot(el('span', {}, q.nome, el('small', {}, q.kn)), () => muda(i), k.includes(i) ? 'sim' : '')));
 function campoPoderes() {
-  const k = meuKit(); return el('details', { open: verPod, ontoggle: e => { verPod = e.target.open; } }, el('summary', {}, 'Meus poderes: ' + k.map(n => PODERES[n].curto).join(', ')), el('div', { className: 'pod' }, ...PODERES.map((q, i) => bot(q.nome, () => { const n = meuKit(), p = n.indexOf(i); if (p >= 0) { if (n.length > 1) n.splice(p, 1); } else if (n.length < 4) n.push(i); else return SFX.dor(); CFG.kitRede = n; salvarCFG(); if (NET.papel === 'convidado') enviar(NET.casa, { t: 'kit', kit: n }); desPainel(); }, k.includes(i) ? 'sim' : ''))));
+  const k = meuKit(); return el('details', { open: verPod, ontoggle: e => { verPod = e.target.open; } }, el('summary', {}, 'Meus poderes: ' + k.map(n => PODERES[n].curto).join(', ')), el('div', { className: 'pod' }, ...PODERES.map((q, i) => bot(el('span', {}, q.nome, el('small', {}, q.kn)), () => { const n = meuKit(), p = n.indexOf(i); if (p >= 0) { if (n.length > 1) n.splice(p, 1); } else if (n.length < 4) n.push(i); else return SFX.dor(); CFG.kitRede = n; salvarCFG(); if (NET.papel === 'convidado') enviar(NET.casa, { t: 'kit', kit: n }); desPainel(); }, k.includes(i) ? 'sim' : ''))));
 }
 function painelOnline() {
   const topo = t => el('header', {}, el('h2', {}, t), bot('Fechar', fecharPainel)), aviso = NET.msg ? el('p', { className: 'msg' + (NET.erro ? ' erro' : ''), role: 'status' }, NET.msg) : null;
@@ -1150,7 +1152,7 @@ function painelOnline() {
 }
 let convite = (location.hash.match(/^#sala-([a-z0-9]{6})$/i) || [])[1] || '';
 addEventListener('hashchange', () => { const m = location.hash.match(/^#sala-([a-z0-9]{6})$/i); if (m && !NET.papel) { convite = m[1]; NET.erro = false; NET.msg = ''; abrirPainel('online'); } });
-const NOMEA = { cima: 'Andar para cima', baixo: 'Andar para baixo', esq: 'Andar para a esquerda', dir: 'Andar para a direita', pulo: 'Pular', soco: 'Bater', k: 'Especial 1', l: 'Especial 2', ult: 'Supremo', dash: 'Esquivar', troca: 'Trocar poder' };
+const NOMEA = { cima: 'Andar para cima', baixo: 'Andar para baixo', esq: 'Andar para a esquerda', dir: 'Andar para a direita', pulo: 'Pular', soco: 'Bater', m1: 'Magia 1', m2: 'Magia 2', m3: 'Magia 3', m4: 'Magia 4', ult: 'Supremo', dash: 'Esquivar' };
 function painelOpcoes() {
   const j = abaOp, solo = j === 4, pj = solo ? 0 : j, T = solo ? SOLO : TECLAS[j], bp = botoesDe(pj), ps = PAD.lista.length && ehPS(PAD.lista[0]), f = [el('h2', {}, 'OPÇÕES')]; if (avisoOp) f.push(el('p', { className: 'msg', role: 'status' }, avisoOp));
   f.push(el('h3', {}, 'Controles'), el('div', { className: 'lin' }, ...[4, 0, 1, 2, 3].map(i => bot(i === 4 ? 'Sozinho e online' : 'Jogador ' + (i + 1), () => { abaOp = i; captura = null; avisoOp = ''; desPainel(); }, i === j ? 'sim' : ''))));
@@ -1183,7 +1185,7 @@ aplicarCFG(); Object.assign(window.__game, { NET, CFG, criarSala, entrarSala, sa
 /* ============================ CELULAR ============================ */
 const elT = document.getElementById('toque'), elA = document.getElementById('alavanca'), elC = document.getElementById('contexto'), elG = document.getElementById('girar');
 const BT = {}; // botões de toque
-for (const [a, t] of [['soco', 'BATER'], ['pulo', 'PULAR'], ['dash', 'ESQUIVAR'], ['k', ''], ['l', ''], ['troca', 'TROCAR'], ['ult', 'SUPREMO']]) {
+for (const [a, t] of [['soco', 'BATER'], ['pulo', 'PULAR'], ['dash', 'ESQUIVAR'], ['m1', ''], ['m2', ''], ['m3', ''], ['m4', ''], ['ult', 'SUPREMO']]) {
   const b = BT[a] = el('button', { type: 'button', className: 'bt bt-' + a, tabIndex: -1 }, el('span', {}, t)); document.getElementById('dedos').append(b);
   b.addEventListener('pointerdown', e => { e.preventDefault(); acordarSom(); aperto.add('P0' + a); b.classList.add('on'); }); for (const f of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(f, () => b.classList.remove('on'));
 }
@@ -1191,7 +1193,9 @@ for (const [a, t] of [['soco', 'BATER'], ['pulo', 'PULAR'], ['dash', 'ESQUIVAR']
   let id = null, x0 = 0, y0 = 0; const zona = document.getElementById('zona'), pino = elA.firstElementChild;
   const solta = () => { id = null; TOQ.eixo = [0, 0]; elA.style.cssText = ''; pino.style.transform = ''; elA.classList.remove('on'); };
   zona.addEventListener('pointerdown', e => { e.preventDefault(); if (id !== null) return; acordarSom(); id = e.pointerId; try { zona.setPointerCapture(id); } catch {} x0 = e.clientX; y0 = e.clientY; elA.style.cssText = `left:${x0}px;top:${y0}px;bottom:auto`; elA.classList.add('on'); });
-  zona.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const r = elA.offsetWidth * .4 || 40, dx = e.clientX - x0, dy = e.clientY - y0, d = Math.hypot(dx, dy), k = Math.min(1, r / (d || 1)); pino.style.transform = `translate(${dx * k}px,${dy * k}px)`; TOQ.eixo = d < r * .22 ? [0, 0] : [dx * k / r, dy * k / r]; });
+  zona.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const r = elA.offsetWidth * .4 || 40; let dx = e.clientX - x0, dy = e.clientY - y0, d = Math.hypot(dx, dy);
+    if (d > r * 1.2) { const s = 1 - r * 1.2 / d; x0 += dx * s; y0 += dy * s; elA.style.left = x0 + 'px'; elA.style.top = y0 + 'px'; dx = e.clientX - x0; dy = e.clientY - y0; d = r * 1.2; } // a alavanca acompanha o dedo
+    const k = Math.min(1, r / (d || 1)), f = clamp((d / r - .12) / .6, 0, 1); pino.style.transform = `translate(${dx * k}px,${dy * k}px)`; TOQ.eixo = f ? [dx / d * f, dy / d * f] : [0, 0]; }); // corre cheio antes do fim do curso
   for (const f of ['pointerup', 'pointercancel', 'lostpointercapture']) zona.addEventListener(f, e => { if (e.pointerId === id) solta(); }); TOQ.solta = solta;
 }
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !TOQ.on) { TOQ.on = true; ajustar(); } }, true);
@@ -1217,9 +1221,9 @@ function desToque() { // uma vez por quadro; só mexe na página quando algo mud
   const joga = on && luta && !J.pausa && !J.filme && !PAINEL && !pe; if (elT.hidden === joga) { elT.hidden = !joga; if (!joga) TOQ.solta(); }
   const c = !on || PAINEL || pe ? '' : luta ? (J.filme ? 'filme' : J.pausa ? 'pausa' : 'jogo') : ['vitoria', 'derrota', 'fimversus'].includes(J.tela) && J.tt > 1 ? 'fim' : '';
   if (c !== ctxAtual) { ctxAtual = c; elC.className = c; const tecla1 = k => () => { acordarSom(); aperto.add(k); }; elC.replaceChildren(...({ jogo: [el('button', { type: 'button', 'aria-label': 'Pausar', onclick: tecla1('KeyP') }, 'II')], filme: [bot('Pular', tecla1('Enter'))], pausa: [bot('CONTINUAR', tecla1('KeyP'), 'forte'), bot(NET.jogo ? 'Sair da luta' : 'Menu', irMenu)], fim: [bot('LUTAR DE NOVO', tecla1('Enter'), 'forte'), bot('Menu', irMenu)] }[c] || [])); }
-  if (!joga) return; const p = J.ps[NET.jogo ? NET.eu : 0]; if (!p) return; const P = PODERES[p.kit[p.slot]], cd = p.cds[p.slot], põe = (b, chave, v, fn) => { if (b[chave] !== v) { b[chave] = v; fn(v); } };
-  for (const [a, nome, r, t] of [['k', P.kn, cd[0], P.kc], ['l', P.ln, cd[1], P.lc], ['dash', null, p.dashCd, .65]]) { const b = BT[a]; if (nome) põe(b, '_n', nome, v => { b.firstChild.textContent = v; b.style.setProperty('--cor', P.aura); }); põe(b, '_c', Math.ceil(clamp(r / t, 0, 1) * 24), v => b.style.setProperty('--falta', v / 24 * 360 + 'deg')); }
-  põe(BT.ult, '_c', Math.floor(p.en / 5), v => { BT.ult.style.setProperty('--falta', (1 - v / 20) * 360 + 'deg'); BT.ult.classList.toggle('cheio', v >= 20); }); põe(BT.troca, 'hidden', p.kit.length < 2, () => {});
+  if (!joga) return; const p = J.ps[NET.jogo ? NET.eu : 0]; if (!p) return; const põe = (b, chave, v, fn) => { if (b[chave] !== v) { b[chave] = v; fn(v); } };
+  for (const [a, nome, r, t, cor] of [...[0, 1, 2, 3].map(i => { const q = PODERES[p.kit[i]]; return ['m' + (i + 1), q ? q.curto : '', q ? p.cds[i][0] : 0, q ? q.kc : 1, q && q.aura]; }), ['dash', null, p.dashCd, .65]]) { const b = BT[a]; if (nome !== null) { põe(b, '_n', nome, v => { b.firstChild.textContent = v; b.hidden = !v; if (cor) b.style.setProperty('--cor', cor); }); } põe(b, '_c', Math.ceil(clamp(r / t, 0, 1) * 24), v => b.style.setProperty('--falta', v / 24 * 360 + 'deg')); }
+  põe(BT.ult, '_c', Math.floor(p.en / 5), v => { BT.ult.style.setProperty('--falta', (1 - v / 20) * 360 + 'deg'); BT.ult.classList.toggle('cheio', v >= 20); });
 }
 /* ---------- Qualidade automática: baixa um nível se os quadros atrasarem ---------- */
 const MED = { n: 0, s: 0, antes: 0, fim: false };
